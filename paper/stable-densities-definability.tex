@@ -68,7 +68,7 @@
 \maketitle
 
 \begin{abstract}
-We consider the density of a stable law with index $\alpha$ and skewness $\beta$. It is definable in the real field with restricted analytic functions and exponentiation exactly for the Gaussian, Cauchy and L\'evy laws. The distribution and quantile functions are definable only in the Cauchy case. We also give the classification for linear differential equations: the density and the distribution function satisfy a nonzero homogeneous linear equation with polynomial coefficients on the whole line exactly when $\alpha$ is rational and either $\alpha\ne1$ or $\beta=0$. Finally, the Laplace transform of a nonnegative variable with all moments finite is definable near the origin exactly when the variable has a finite exponential moment. The definability proofs use convergence of asymptotic power series in the given structure. The differential equation classification uses Fourier transformation and continuation around the origin.
+We consider the density of a stable distribution with index $\alpha$ and skewness $\beta$. It is definable in the real field with restricted analytic functions and exponentiation exactly for the Gaussian, Cauchy and L\'evy distributions. The distribution and quantile functions are definable only in the Cauchy case. We also give the classification for linear differential equations: the density and the distribution function satisfy a nonzero homogeneous linear equation with polynomial coefficients on the whole line exactly when $\alpha$ is rational and either $\alpha\ne1$ or $\beta=0$. Finally, the Laplace transform of a nonnegative variable with all moments finite is definable near the origin exactly when the variable has a finite exponential moment. The definability proofs use convergence of asymptotic power series in the given structure. The differential equation classification uses Fourier transformation and continuation around the origin.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Stable distribution, definability, D-finite function, Laplace transform, characteristic function, o-minimal structure.
@@ -106,7 +106,7 @@ Then the limit is stable with index $\alpha$. It depends, up to location and sca
 \end{equation}
 The stable distributions are the distributions of $\sigma X+\mu$, where $X$ has the distribution $S_\alpha(\beta)$, $\sigma>0$ and $\mu\in\R$. For $\alpha=2$ the parameter $\beta$ disappears.
 
-\emph{The name of L\'evy} appears with three meanings. Paul L\'evy characterized the stable distributions in the 1920s, and some authors call all of them L\'evy stable distributions. A \emph{L\'evy process} is a process $(X_s)_{s\ge0}$ with $X_0=0$, with independent and stationary increments, and with right-continuous paths having left limits. If $X_1$ is stable, then $X_s$ is stable for every $s>0$: after a centring, it has the distribution of $s^{1/\alpha}X_1$. Brownian motion is the case $\alpha=2$. So the stable densities are also the transition densities of these processes. Finally, the \emph{L\'evy distribution} is one particular stable distribution, with $\alpha=\frac12$ and $\beta=1$.
+\emph{The name of L\'evy} appears with three meanings. Paul L\'evy characterized the stable distributions in the 1920s, and some authors call all of them L\'evy stable distributions. A \emph{L\'evy process} is a process $(X_s)_{s\ge0}$ with $X_0=0$, with independent and stationary increments, and with right-continuous paths having left limits. If $X_1$ is stable, then $X_s$ is stable for every $s>0$: after a centering, it has the distribution of $s^{1/\alpha}X_1$. Brownian motion is the case $\alpha=2$. So the stable densities are also the transition densities of these processes. Finally, the \emph{L\'evy distribution} is one particular stable distribution, with $\alpha=\frac12$ and $\beta=1$.
 
 \emph{Three known densities.} The three stable distributions with a known elementary density all come from Brownian motion. Let $(W_s)_{s\ge0}$ and $(W_s')_{s\ge0}$ be two independent standard Brownian motions, and let
 \[
@@ -130,7 +130,7 @@ To say that there is no closed form does not mean that the function is unknown o
 
 \subsection{What is a closed form?}\label{subsec:closed}
 
-To prove that no closed form exists, one must first say what a closed form is. We allow the arithmetic operations, $\exp$, $\log$, and the restriction to a compact box of every function which is analytic in a neighbourhood of this box.
+To prove that no closed form exists, one must first say what a closed form is. We allow the arithmetic operations, $\exp$, $\log$, and the restriction to a compact box of every function which is analytic in a neighborhood of this box.
 
 \begin{definition}\label{def:restricted}
 A \emph{restricted analytic function} is the restriction to a cube $[-1,1]^n$, $n\ge1$, of a real function which is the sum of a convergent power series near each point of this cube.
@@ -177,7 +177,7 @@ The density of a stable distribution has a closed form, in the sense of Definiti
 \end{mainresult}
 
 \paragraph{Scope of Theorem~\ref{thm:A}.}
-The question is whether one can define the density on the whole line. Its restrictions to compact intervals inside its regions of analyticity belong to $\cD$ by definition. For $\beta=-1$ the L\'evy case means the law of $-X$, where $X$ has the L\'evy law. Figure~\ref{fig:domain} locates the three cases in the parameter space. Rocha et al.~\cite{RochaEtAl2019} asked the analogous question in the symmetric case for elementary functions. Raposo et al.~\cite{RaposoEtAl2026} give a Mellin-transform treatment for general skewness in the elementary setting. Here the allowed primitives include arbitrary restricted analytic functions, and the sine is allowed only on bounded intervals.
+The question is whether one can define the density on the whole line. Its restrictions to compact intervals inside its regions of analyticity belong to $\cD$ by definition. For $\beta=-1$ the L\'evy case means the distribution of $-X$, where $X$ has the L\'evy distribution. Figure~\ref{fig:domain} locates the three cases in the parameter space. Rocha et al.~\cite{RochaEtAl2019} asked the analogous question in the symmetric case for elementary functions. Raposo et al.~\cite{RaposoEtAl2026} give a Mellin-transform treatment for general skewness in the elementary setting. Here the allowed primitives include arbitrary restricted analytic functions, and the sine is allowed only on bounded intervals.
 
 % Curves of Figure 1: coordinates of the densities, computed by Fourier inversion.
 % The letters A to G stand for alpha = 1/2, 3/4, 1, 5/4, 3/2, 7/4, 2; o is beta = 0, s is beta = 1.
@@ -264,8 +264,8 @@ p_0,\dots,p_d\in\R[x],\quad p_d\ne0 .
 A smooth function satisfying such an equation is called \emph{D-finite}.
 
 \begin{mainresult}
-\begin{theorem}[Linear differential equations for stable laws]\label{thm:dfinite}
-The density of a stable law is D-finite on $\R$ if and only if
+\begin{theorem}[Linear differential equations for stable distributions]\label{thm:dfinite}
+The density of a stable distribution is D-finite on $\R$ if and only if
 \[
 \alpha\in\mathbb Q
 \qquad\text{and}\qquad
@@ -275,7 +275,7 @@ The same criterion holds for its distribution function.
 \end{theorem}
 \end{mainresult}
 
-The necessity also holds on each open interval on which the density is positive. For a law supported on one half-line the density vanishes on the other. At rational indices the global equation may be singular at the location parameter. Classical Meijer $G$ and hypergeometric representations give instances of the positive direction.
+The necessity also holds on each open interval on which the density is positive. For a distribution supported on one half-line the density vanishes on the other. At rational indices the global equation may be singular at the location parameter. Classical Meijer $G$ and hypergeometric representations give instances of the positive direction.
 
 The final theorem is about transforms. We say that $X$ has a \emph{finite exponential moment} if $\EE[e^{r|X|}]<\infty$ for some $r>0$.
 
@@ -941,7 +941,7 @@ The coefficients grow faster than any geometric sequence, so the function on the
 For the L\'evy distribution, $G(x)=2(1-\Phi(x^{-1/2}))$ for $x>0$, by Section~\ref{subsec:stable}. If $G$ were in $\cD$, then $\Phi$ would be in $\cD$ on $(0,\infty)$, which has just been excluded.
 \end{proof}
 
-\section{Linear Differential Equations for Stable Laws}\label{sec:dfinite}
+\section{Linear Differential Equations for Stable Distributions}\label{sec:dfinite}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dfinite}]
 We use the normalization~\eqref{eq:cf}. Affine changes of variable preserve the existence of a polynomial-coefficient equation, so this is sufficient.
@@ -1000,7 +1000,7 @@ This explains the choice of the class. With the sine on $\R$, all the Borel func
 \section*{Declarations}
 
 \paragraph{Code and data availability.}
-No data were used, and the proofs do not depend on any computation. The program which computes the curves of Figure~\ref{fig:domain} is available from the author on request.
+No data were used, and the proofs do not depend on any computation. The manuscript source and the program \texttt{make\_figure.py} (in the folder \texttt{verification}), which computes the curves of Figure~\ref{fig:domain}, are available at \url{https://github.com/AdrienPortier/stable-densities-definability}.
 
 \paragraph{Funding.}
 This work received no external funding.
@@ -1084,11 +1084,6 @@ Springer, Cham, 2020.
 K.~A.~Penson and K.~G\'orska,
 \emph{Exact and explicit probability densities for one-sided {L}\'evy stable distributions},
 Phys. Rev. Lett. \textbf{105} (2010), 210604.
-
-\bibitem{Portier2026}
-A.~Portier,
-\emph{Nonexistence of explicit formulas for the {B}lack--{S}choles implied volatility and for the median of the generalized inverse {G}aussian distribution},
-preprint, 2026.
 
 \bibitem{RochaEtAl2019}
 \'E.~C.~Rocha, M.~G.~E.~da~Luz, E.~P.~Raposo, and G.~M.~Viswanathan,
