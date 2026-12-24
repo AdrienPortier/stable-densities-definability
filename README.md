@@ -1,4 +1,4 @@
-# Definability and Differential Finiteness of Stable Densities
+# Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and Lévy Cases
 
 **Adrien Portier**
 
@@ -65,7 +65,7 @@ latexmk -pdf stable-densities-definability.tex
 
 ```bibtex
 @misc{portier2026stable,
-  title  = {Definability and Differential Finiteness of Stable Densities},
+  title  = {Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and L\'evy Cases},
   author = {Portier, Adrien},
   year   = {2026},
   note   = {Preprint}
