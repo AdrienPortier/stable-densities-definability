@@ -1,0 +1,1130 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor,framed,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{linkcolor}{HTML}{0F4F9E}
+\definecolor{newcolor}{HTML}{1B6E3C}
+\definecolor{closedcolor}{HTML}{C8590B}
+\hypersetup{
+  colorlinks=true, linkcolor=linkcolor, citecolor=linkcolor, urlcolor=linkcolor,
+  pdfauthor={Adrien Portier},
+  pdftitle={Definability and Differential Finiteness of Stable Densities}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% P for probability, E for expectation.
+\newcommand{\PP}{P}
+\newcommand{\EE}{E}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\St}{\mathcal{J}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\Ran}{\R_{\mathrm{an},\exp}}
+\newcommand{\Rans}{\R_{\mathrm{an}^*,\exp}}
+\newcommand{\dd}{\,\mathrm{d}}
+% Definitions are written with this sign.
+\newcommand{\defeq}{\triangleq}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+
+\setlength{\emergencystretch}{2em}
+
+% A vertical rule along the left of the main theorems.
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+
+\title{Definability and Differential Finiteness\\ of Stable Densities}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We consider the density of a stable law with index $\alpha$ and skewness $\beta$. It is definable in the real field with restricted analytic functions and exponentiation exactly for the Gaussian, Cauchy and L\'evy laws. The distribution and quantile functions are definable only in the Cauchy case. We also give the classification for linear differential equations: the density and the distribution function satisfy a nonzero homogeneous linear equation with polynomial coefficients on the whole line exactly when $\alpha$ is rational and either $\alpha\ne1$ or $\beta=0$. Finally, the Laplace transform of a nonnegative variable with all moments finite is definable near the origin exactly when the variable has a finite exponential moment. The definability proofs use convergence of asymptotic power series in the given structure. The differential equation classification uses Fourier transformation and continuation around the origin.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Stable distribution, definability, D-finite function, Laplace transform, characteristic function, o-minimal structure.
+
+\noindent\textbf{MSC 2020.} 60E07; 60E10; 03C64; 41A60; 33B15.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Stable distributions}\label{subsec:stable}
+
+A sum of independent Gaussian variables is Gaussian. Which other distributions have this property, up to a change of location and scale?
+
+\begin{definition}\label{def:stable}
+A random variable $X$, which is not almost surely constant, is \emph{stable} if for every $n\ge2$ there are $\sigma_n>0$ and $\mu_n\in\R$ such that, for independent copies $X_1,\dots,X_n$ of $X$,
+\[
+X_1+\dots+X_n\quad\text{has the same distribution as}\quad \sigma_nX+\mu_n .
+\]
+\end{definition}
+
+One can show that $\sigma_n=n^{1/\alpha}$ for a number $\alpha\in(0,2]$, called the \emph{index}. For $\alpha=2$ this is the usual factor $\sqrt n$, and the distribution is Gaussian. For $\alpha=1$, the average $\frac1n(X_1+\dots+X_n)$ has the same distribution as a single variable, up to a translation. We refer to Nolan~\cite{Nolan2020} for the facts recalled in this subsection.
+
+\emph{Why they matter.} Let $X_1,X_2,\dots$ be independent with the same distribution. If the variance is finite, the central limit theorem says that $(X_1+\dots+X_n-n\EE[X_1])/\sqrt n$ converges to a Gaussian distribution. If the variance is infinite, other normalizations may be needed, and other limits appear. The generalized central limit theorem describes them all: \emph{the nondegenerate limits in distribution of $(X_1+\dots+X_n-\mu_n)/\sigma_n$, for any constants $\sigma_n>0$ and $\mu_n$, are exactly the stable distributions.} For example, suppose that for some $\alpha\in(0,2)$
+\begin{equation}\label{eq:tails}
+x^\alpha\,\PP(X_1>x)\to c_+,\qquad x^\alpha\,\PP(X_1<-x)\to c_-\qquad(x\to\infty),\qquad c_++c_->0 .
+\end{equation}
+Then the limit is stable with index $\alpha$. It depends, up to location and scale, on one more parameter, the \emph{skewness} $\beta\defeq(c_+-c_-)/(c_++c_-)\in[-1,1]$. The limit itself has tails of the form~\eqref{eq:tails}. So $\alpha$ measures how heavy the tails are: for $\alpha<2$ the variance of a stable variable is infinite, and for $\alpha\le1$ even $\EE[|X|]$ is infinite.
+
+\emph{The characteristic function.} For a random variable $X$ let $\varphi(t)\defeq\EE[e^{itX}]$, $t\in\R$, be its characteristic function. For $0<\alpha\le2$ and $-1\le\beta\le1$, let $S_\alpha(\beta)$ be the distribution whose characteristic function is
+\begin{equation}\label{eq:cf}
+\varphi(t)=
+\begin{cases}
+\exp\big(-|t|^\alpha\,(1-i\beta\tan\frac{\pi\alpha}{2}\,\sgn t)\big), & \alpha\ne1,\\[3pt]
+\exp\big(-|t|\,(1+i\beta\,\frac{2}{\pi}\,\sgn t\,\log|t|)\big), & \alpha=1.
+\end{cases}
+\end{equation}
+The stable distributions are the distributions of $\sigma X+\mu$, where $X$ has the distribution $S_\alpha(\beta)$, $\sigma>0$ and $\mu\in\R$. For $\alpha=2$ the parameter $\beta$ disappears.
+
+\emph{The name of L\'evy} appears with three meanings. Paul L\'evy characterized the stable distributions in the 1920s, and some authors call all of them L\'evy stable distributions. A \emph{L\'evy process} is a process $(X_s)_{s\ge0}$ with $X_0=0$, with independent and stationary increments, and with right-continuous paths having left limits. If $X_1$ is stable, then $X_s$ is stable for every $s>0$: after a centring, it has the distribution of $s^{1/\alpha}X_1$. Brownian motion is the case $\alpha=2$. So the stable densities are also the transition densities of these processes. Finally, the \emph{L\'evy distribution} is one particular stable distribution, with $\alpha=\frac12$ and $\beta=1$.
+
+\emph{Three known densities.} The three stable distributions with a known elementary density all come from Brownian motion. Let $(W_s)_{s\ge0}$ and $(W_s')_{s\ge0}$ be two independent standard Brownian motions, and let
+\[
+\Phi(x)\defeq\frac1{\sqrt{2\pi}}\int_{-\infty}^xe^{-u^2/2}\dd u,\qquad H\defeq\inf\{s\ge0:W_s=1\}.
+\]
+\begin{itemize}
+\item $W_1$ is \emph{Gaussian}: $\alpha=2$, density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$.
+\item $H$ has the \emph{L\'evy distribution}: $\alpha=\frac12$, $\beta=1$. By the reflection principle, $\PP(H\le x)=2\PP(W_x\ge1)=2(1-\Phi(x^{-1/2}))$ for $x>0$. The density is the derivative $\frac1{\sqrt{2\pi}}x^{-3/2}e^{-1/(2x)}$, and the Laplace transform is $\EE[e^{-sH}]=e^{-\sqrt{2s}}$.
+\item $W_H'$ has the \emph{Cauchy distribution}: $\alpha=1$, $\beta=0$. It is the point where the planar Brownian motion $(W,W')$ hits a line. Given $H$ it is Gaussian with variance $H$, so $\EE[e^{itW_H'}]=\EE[e^{-t^2H/2}]=e^{-|t|}$, and the density is $\frac1{\pi(1+x^2)}$.
+\end{itemize}
+
+\subsection{The question}\label{subsec:question}
+
+For the other values of $(\alpha,\beta)$ the density is given by an integral, the Fourier inversion formula, or by series. Is there a closed form which nobody has found yet, or is there none? Zolotarev~\cite{Zolotarev1994} represented stable densities by Meijer $G$-functions, and Penson and G\'orska~\cite{PensonGorska2010} wrote the density on the half-line, for $\beta=1$ and rational $\alpha<1$, as a finite sum of generalized hypergeometric functions. Rocha, da Luz, Raposo and Viswanathan~\cite[Conjecture~1]{RochaEtAl2019} conjectured that for $\beta=0$ and $\alpha\ne1,2$ there is no expression in terms of elementary functions.
+
+For the lognormal distribution the situation is reversed: the density is explicit, but no closed form is known for the Laplace transform or for the characteristic function. Leipnik~\cite{Leipnik1991} gave a series for the characteristic function. Asmussen, Jensen and Rojas-Nandayapa~\cite{AsmussenEtAl2016} state that there is no closed form for the Laplace transform, and give approximations. We do not know a proof for a precise class of functions.
+
+The two questions are of the same kind. In both cases, the Fourier or Laplace transform of an explicit function is an integral, which need not be explicit. Theorems~\ref{thm:A} and~\ref{thm:B} say when it is.
+
+To say that there is no closed form does not mean that the function is unknown or difficult to compute. All these functions can be computed with any precision. It means that an exact expression, obtained in finitely many steps of a given type, does not exist.
+
+\subsection{What is a closed form?}\label{subsec:closed}
+
+To prove that no closed form exists, one must first say what a closed form is. We allow the arithmetic operations, $\exp$, $\log$, and the restriction to a compact box of every function which is analytic in a neighbourhood of this box.
+
+\begin{definition}\label{def:restricted}
+A \emph{restricted analytic function} is the restriction to a cube $[-1,1]^n$, $n\ge1$, of a real function which is the sum of a convergent power series near each point of this cube.
+\end{definition}
+
+\begin{definition}[Closed form]\label{def:closed}
+Let $I\subset\R$ be an interval, bounded or not. A function $F:I\to\R$ \emph{has a closed form} if $I$ can be cut into finitely many intervals and points, on each of which $F(x)$ is given by one expression, obtained in finitely many steps from $x$ and from real constants with
+\begin{itemize}
+\item sums, products and quotients;
+\item the functions $\exp$ and $\log$;
+\item restricted analytic functions, applied to expressions whose values are in $[-1,1]$.
+\end{itemize}
+Let $\cD\defeq\{F:F\text{ has a closed form}\}$.
+\end{definition}
+
+Here are some examples.
+\begin{itemize}
+\item The powers $x^a=\exp(a\log x)$, $x>0$, for every real $a$.
+\item Every function which is analytic near a compact interval, restricted to this interval. After a change of scale it is a restricted analytic function. This includes the sine on $[0,10^6]$, and the Bessel and hypergeometric functions on compact intervals on which they are analytic.
+\item The function $\arctan$ on $\R$. On $[-1,1]$ it is a restricted analytic function. For $x>1$ it is $\frac\pi2-\arctan\frac1x$, and $\frac1x$ is in $[-1,1]$; the case $x<-1$ is the same.
+\end{itemize}
+The three densities of Section~\ref{subsec:stable} belong to $\cD$. The next theorem gives another description of the class. Its terms are explained in Section~\ref{subsec:omin}.
+
+\begin{theorem}[van den Dries, Macintyre and Marker {\cite[Corollaries~4.7 and~5.13]{DMM1994}}]\label{thm:DMM94}
+The class $\cD$ is the class of functions of one variable, on an interval, which are definable in the structure $\Ran$ generated by $\exp$ and the restricted analytic functions. This structure is o-minimal.
+\end{theorem}
+
+This has two consequences. First, $\cD$ is stable under many operations which do not appear in Definition~\ref{def:closed}: composition, inverse functions, derivatives, and the solution of equations whose coefficients are in $\cD$. For example the Lambert function, which is the inverse of $x\mapsto xe^x$ on $[-1,\infty)$, belongs to $\cD$. So the class is much larger than the list of Definition~\ref{def:closed} suggests. Secondly, a function in $\cD$ has only finitely many oscillations: for every $F\in\cD$, the set $\{x:F(x)=0\}$ is a finite union of points and intervals.
+
+\emph{Why this class?} A useful class must contain the functions which one accepts in a formula, and it must have properties which can be used in a proof. Theorem~\ref{thm:DMM94} gives both: the functions of $\cD$ are given by expressions, and they are also the functions definable in an o-minimal structure. This explains why some functions are allowed and others are not.
+\begin{enumerate}
+\item \emph{The sine on an unbounded interval is not allowed.} If it is added to the structure, its zeros give the set $\Z$, and with the integers, sums and products one can define every Borel subset of $\R^2$ (Section~\ref{subsec:omin}). So all the Borel functions become definable, whether or not they are given by an expression. The two descriptions of the class are no longer equivalent, the structure is not o-minimal, and the method of this paper does not apply. The theorems below do not concern the expressions which contain the sine on an unbounded interval.
+\item \emph{The integral sign is not allowed,} because the density itself is given by Fourier inversion. If one allows solutions of linear differential equations, the answer changes. Theorem~\ref{thm:dfinite} gives the exact boundary for linear equations with polynomial coefficients.
+\item \emph{The functions $\exp$ and $\log$, and all the restricted analytic functions, are allowed.} An analytic function on a compact box is given there by finitely many convergent power series. So $\cD$ contains many functions which are not usually considered as closed forms. A result of nonexistence for $\cD$ says more than the same result for the expressions written with $\exp$, $\log$ and algebraic functions.
+\end{enumerate}
+The class can still be enlarged a little, without any change in the results; this is done in Section~\ref{sec:larger}, which also shows where one has to stop.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{mainresult}
+\begin{theorem}[Stable densities]\label{thm:A}
+The density of a stable distribution has a closed form, in the sense of Definition~\ref{def:closed}, if and only if the distribution is Gaussian \textup{(}$\alpha=2$\textup{)}, Cauchy \textup{(}$\alpha=1$, $\beta=0$\textup{)} or L\'evy \textup{(}$\alpha=\frac12$, $\beta=\pm1$\textup{)}.
+\end{theorem}
+\end{mainresult}
+
+\paragraph{Scope of Theorem~\ref{thm:A}.}
+The question is whether one can define the density on the whole line. Its restrictions to compact intervals inside its regions of analyticity belong to $\cD$ by definition. For $\beta=-1$ the L\'evy case means the law of $-X$, where $X$ has the L\'evy law. Figure~\ref{fig:domain} locates the three cases in the parameter space. Rocha et al.~\cite{RochaEtAl2019} asked the analogous question in the symmetric case for elementary functions. Raposo et al.~\cite{RaposoEtAl2026} give a Mellin-transform treatment for general skewness in the elementary setting. Here the allowed primitives include arbitrary restricted analytic functions, and the sine is allowed only on bounded intervals.
+
+% Curves of Figure 1: coordinates of the densities, computed by Fourier inversion.
+% The letters A to G stand for alpha = 1/2, 3/4, 1, 5/4, 3/2, 7/4, 2; o is beta = 0, s is beta = 1.
+\newcommand{\curveAo}{(-5.000,0.0123)(-3.215,0.0218)(-2.590,0.0286)(-2.081,0.0373)(-1.676,0.0483)(-1.337,0.0626)(-1.069,0.0802)(-0.853,0.1018)(-0.672,0.1293)(-0.525,0.1635)(-0.406,0.2046)(-0.305,0.2565)(-0.164,0.3817)(0.000,0.6366)(0.164,0.3817)(0.305,0.2565)(0.406,0.2046)(0.525,0.1635)(0.672,0.1293)(0.853,0.1018)(1.069,0.0802)(1.337,0.0626)(1.676,0.0483)(2.081,0.0373)(2.590,0.0286)(3.215,0.0218)(5.000,0.0123)}
+\newcommand{\curveAs}{(-5.000,0.0000)(-0.955,0.0006)(-0.916,0.0423)(-0.787,0.3879)(-0.734,0.4436)(-0.703,0.4577)(-0.664,0.4625)(-0.623,0.4576)(-0.567,0.4414)(-0.193,0.2962)(0.063,0.2275)(0.231,0.1946)(0.423,0.1654)(0.641,0.1399)(0.889,0.1179)(1.183,0.0984)(1.514,0.0820)(1.901,0.0679)(2.352,0.0560)(2.875,0.0460)(3.476,0.0377)(5.000,0.0250)}
+\newcommand{\curveBo}{(-5.000,0.0133)(-3.628,0.0220)(-2.651,0.0352)(-2.266,0.0442)(-1.943,0.0547)(-1.663,0.0675)(-1.422,0.0824)(-1.218,0.0996)(-1.046,0.1185)(-0.884,0.1417)(-0.741,0.1681)(-0.490,0.2327)(-0.135,0.3578)(-0.064,0.3738)(0.000,0.3790)(0.064,0.3738)(0.135,0.3578)(0.490,0.2327)(0.741,0.1681)(0.884,0.1417)(1.046,0.1185)(1.218,0.0996)(1.422,0.0824)(1.663,0.0675)(1.943,0.0547)(2.266,0.0442)(2.651,0.0352)(3.628,0.0220)(5.000,0.0133)}
+\newcommand{\curveBs}{(-5.000,0.0000)(-1.690,0.0000)(-1.594,0.0007)(-1.533,0.0032)(-1.428,0.0190)(-1.339,0.0492)(-1.051,0.2060)(-0.907,0.2665)(-0.756,0.3016)(-0.685,0.3093)(-0.598,0.3127)(-0.478,0.3090)(-0.323,0.2951)(0.338,0.2074)(0.750,0.1620)(1.171,0.1274)(1.618,0.1005)(2.232,0.0749)(2.989,0.0545)(3.886,0.0394)(5.000,0.0280)}
+\newcommand{\curveCo}{(-5.000,0.0122)(-3.849,0.0201)(-2.991,0.0320)(-2.651,0.0397)(-2.338,0.0492)(-2.067,0.0604)(-1.834,0.0729)(-1.472,0.1005)(-1.160,0.1357)(-0.853,0.1843)(-0.290,0.2935)(-0.141,0.3121)(-0.069,0.3168)(0.000,0.3183)(0.069,0.3168)(0.141,0.3121)(0.290,0.2935)(0.853,0.1843)(1.160,0.1357)(1.472,0.1005)(1.834,0.0729)(2.067,0.0604)(2.338,0.0492)(2.651,0.0397)(2.991,0.0320)(3.849,0.0201)(5.000,0.0122)}
+\newcommand{\curveCs}{(-5.000,0.0000)(-2.324,0.0002)(-2.109,0.0026)(-1.957,0.0090)(-1.781,0.0266)(-1.611,0.0574)(-1.091,0.1996)(-0.884,0.2453)(-0.771,0.2628)(-0.663,0.2744)(-0.552,0.2813)(-0.439,0.2838)(-0.269,0.2802)(-0.078,0.2686)(0.164,0.2470)(0.811,0.1810)(1.160,0.1499)(1.611,0.1173)(2.081,0.0916)(2.651,0.0690)(3.313,0.0510)(4.075,0.0373)(5.000,0.0266)}
+\newcommand{\curveDo}{(-5.000,0.0100)(-3.988,0.0169)(-3.231,0.0273)(-2.635,0.0428)(-2.152,0.0645)(-1.768,0.0918)(-1.422,0.1272)(-1.125,0.1666)(-0.588,0.2486)(-0.382,0.2747)(-0.182,0.2913)(0.000,0.2965)(0.182,0.2913)(0.382,0.2747)(0.588,0.2486)(1.125,0.1666)(1.422,0.1272)(1.768,0.0918)(2.152,0.0645)(2.635,0.0428)(3.231,0.0273)(3.988,0.0169)(5.000,0.0100)}
+\newcommand{\curveDs}{(-5.000,0.0000)(-2.819,0.0009)(-2.500,0.0053)(-2.252,0.0156)(-2.012,0.0356)(-1.781,0.0664)(-1.573,0.1032)(-1.080,0.2016)(-0.822,0.2430)(-0.692,0.2582)(-0.561,0.2692)(-0.431,0.2757)(-0.290,0.2782)(-0.069,0.2737)(0.176,0.2594)(0.422,0.2387)(1.091,0.1735)(1.472,0.1401)(1.902,0.1089)(2.353,0.0837)(2.881,0.0621)(3.478,0.0451)(4.180,0.0319)(5.000,0.0222)}
+\newcommand{\curveEo}{(-5.000,0.0071)(-4.075,0.0129)(-3.395,0.0221)(-2.866,0.0358)(-2.411,0.0559)(-2.039,0.0813)(-1.689,0.1145)(-1.373,0.1520)(-0.771,0.2322)(-0.507,0.2616)(-0.248,0.2809)(-0.124,0.2857)(0.000,0.2874)(0.124,0.2857)(0.248,0.2809)(0.507,0.2616)(0.771,0.2322)(1.373,0.1520)(1.689,0.1145)(2.039,0.0813)(2.411,0.0559)(2.866,0.0358)(3.395,0.0221)(4.075,0.0129)(5.000,0.0071)}
+\newcommand{\curveEs}{(-5.000,0.0000)(-3.696,0.0003)(-3.183,0.0024)(-2.788,0.0093)(-2.471,0.0226)(-2.180,0.0442)(-1.888,0.0768)(-1.624,0.1149)(-1.046,0.2077)(-0.761,0.2453)(-0.606,0.2605)(-0.464,0.2706)(-0.320,0.2768)(-0.170,0.2791)(-0.044,0.2779)(0.088,0.2738)(0.374,0.2568)(0.653,0.2325)(1.337,0.1633)(1.702,0.1297)(2.109,0.0986)(2.530,0.0737)(3.023,0.0526)(3.578,0.0364)(4.216,0.0246)(5.000,0.0159)}
+\newcommand{\curveFo}{(-5.000,0.0039)(-4.145,0.0084)(-3.544,0.0160)(-3.055,0.0285)(-2.620,0.0478)(-2.252,0.0727)(-1.902,0.1045)(-1.585,0.1399)(-0.916,0.2225)(-0.616,0.2539)(-0.456,0.2668)(-0.298,0.2762)(-0.146,0.2817)(0.000,0.2835)(0.146,0.2817)(0.298,0.2762)(0.456,0.2668)(0.616,0.2539)(0.916,0.2225)(1.585,0.1399)(1.902,0.1045)(2.252,0.0727)(2.620,0.0478)(3.055,0.0285)(3.544,0.0160)(4.145,0.0084)(5.000,0.0039)}
+\newcommand{\curveFs}{(-5.000,0.0000)(-4.022,0.0010)(-3.461,0.0051)(-3.007,0.0147)(-2.635,0.0309)(-2.309,0.0538)(-1.970,0.0874)(-1.676,0.1239)(-1.024,0.2130)(-0.711,0.2487)(-0.552,0.2626)(-0.390,0.2729)(-0.234,0.2791)(-0.073,0.2813)(0.073,0.2797)(0.221,0.2749)(0.543,0.2546)(0.853,0.2258)(1.547,0.1501)(1.888,0.1163)(2.280,0.0841)(2.666,0.0599)(3.119,0.0397)(3.628,0.0252)(4.234,0.0151)(5.000,0.0085)}
+\newcommand{\curveGo}{(-5.000,0.0005)(-4.216,0.0033)(-3.662,0.0099)(-3.199,0.0218)(-2.788,0.0404)(-2.426,0.0648)(-2.067,0.0969)(-1.741,0.1322)(-1.035,0.2158)(-0.692,0.2503)(-0.507,0.2645)(-0.335,0.2743)(-0.164,0.2802)(0.000,0.2821)(0.164,0.2802)(0.335,0.2743)(0.507,0.2645)(0.692,0.2503)(1.035,0.2158)(1.741,0.1322)(2.067,0.0969)(2.426,0.0648)(2.788,0.0404)(3.199,0.0218)(3.662,0.0099)(4.216,0.0033)(5.000,0.0005)}
+\newcommand{\densitycurve}[5]{% #1 row (1, 0, -1), #2 column, #3 letter, #4 style, #5 horizontal sign
+  \begin{scope}[shift={(1.74*#2,1.72*#1)}]
+  \edef\fillcurve{\noexpand\fill[#4 fill,x=#5*0.153cm,y=2.05cm] plot coordinates {\csname curve#3\endcsname}--(5,0)--(-5,0)--cycle;}%
+  \edef\drawcurve{\noexpand\draw[#4 line,line join=round,x=#5*0.153cm,y=2.05cm] plot coordinates {\csname curve#3\endcsname};}%
+  \fillcurve
+  \draw[black!40,line width=.4pt] (-0.765,0)--(0.765,0);
+  \drawcurve
+  \end{scope}}
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+ other fill/.style={fill=black!12}, other line/.style={draw=black!60,line width=.6pt},
+ closed fill/.style={fill=closedcolor!35}, closed line/.style={draw=closedcolor,line width=1.2pt},
+ cell/.style={fill=closedcolor!9,draw=closedcolor!60,line width=.5pt,rounded corners=2pt},
+ ax/.style={-{Stealth[length=5pt]},line width=.5pt}]
+% cells with a closed form
+\foreach \c/\r in {0/1,0/-1,2/0} \draw[cell] (1.74*\c-0.83,1.72*\r-0.12) rectangle (1.74*\c+0.83,1.72*\r+1.43);
+\draw[cell] (1.74*6-0.83,-1.72-0.12) rectangle (1.74*6+0.83,1.72+1.43);
+% densities
+\foreach \c/\n in {1/B,2/C,3/D,4/E,5/F} {
+  \densitycurve{1}{\c}{\n s}{other}{1}
+  \densitycurve{-1}{\c}{\n s}{other}{-1}}
+\foreach \c/\n in {0/A,1/B,3/D,4/E,5/F} {\densitycurve{0}{\c}{\n o}{other}{1}}
+\densitycurve{1}{0}{As}{closed}{1}
+\densitycurve{-1}{0}{As}{closed}{-1}
+\densitycurve{0}{2}{Co}{closed}{1}
+\densitycurve{0}{6}{Go}{closed}{1}
+% names
+\node[anchor=north east,inner sep=2pt] at (0.83,1.72+1.43) {\textbf{L\'evy}};
+\node[anchor=north west,inner sep=2pt] at (-0.83,-1.72+1.43) {\textbf{L\'evy}};
+\node[anchor=north,inner sep=2pt] at (1.74*2,1.43) {\textbf{Cauchy}};
+\node[anchor=north,inner sep=2pt] at (1.74*6,1.43) {\textbf{Gaussian}};
+\node[anchor=north,inner sep=2pt,align=center] at (1.74*6,-0.35) {the same\\ for all $\beta$};
+% axis beta
+\draw[ax] (-1.25,-1.95)--(-1.25,3.35) node[above] {$\beta$};
+\foreach \r/\l/\t in {1/{$1$}/{skewed to\\ the right},0/{$0$}/{symmetric},-1/{$-1$}/{skewed to\\ the left}}
+  {\draw (-1.32,1.72*\r+0.5)--(-1.18,1.72*\r+0.5);
+   \node[left,align=right] at (-1.32,1.72*\r+0.5) {\t~~\l};}
+% axis alpha
+\draw[ax] (-1.0,-2.3)--(11.5,-2.3) node[right] {$\alpha$};
+\foreach \c/\l in {0/{\frac12},1/{\frac34},2/1,3/{\frac54},4/{\frac32},5/{\frac74},6/2}
+  \draw (1.74*\c,-2.23)--(1.74*\c,-2.37) node[below] {$\l$};
+\draw[ax] (2.9,-3.2)--(-0.9,-3.2) node[midway,below] {heavier tails};
+\draw[ax] (7.5,-3.2)--(11.25,-3.2) node[midway,below] {lighter tails};
+% legend
+\begin{scope}[yshift=3.72cm]
+\path[closed fill,closed line] (1.6,-0.1) rectangle (2.1,0.14); \node[right] at (2.15,0.02) {density with a closed form};
+\path[other fill,other line] (6.9,-0.1) rectangle (7.4,0.14); \node[right] at (7.45,0.02) {density without a closed form};
+\end{scope}
+\end{tikzpicture}
+\caption{The shape of the stable densities. Each small curve is the density of $S_\alpha(\beta)$, up to a translation, at the point $(\alpha,\beta)$ where it is drawn; the scale is the same everywhere. From right to left the tails become heavier. From bottom to top the asymmetry changes from left to right. For $\alpha<1$ and $\beta=\pm1$, the distribution is on a half-line. Only the densities in orange have a closed form, by Theorem~\ref{thm:A}. This is not visible on the curves: for $\alpha=\frac74$ the density is close to a Gaussian density, but it has no closed form. The case $\alpha=1$ is treated in Section~\ref{sec:one}, the case $\alpha<1$, $\beta=\pm1$ in Section~\ref{sec:onesided}, and the other cases in Section~\ref{sec:twosided}.}
+\label{fig:domain}
+\end{figure}
+
+The distribution function of $X$ is $G(x)\defeq\PP(X\le x)$, and the quantile function is the inverse function $G^{-1}$, defined on $(0,1)$.
+
+\begin{mainresult}
+\begin{corollary}[Distribution functions and quantiles]\label{cor:cdf}
+The distribution function of a stable distribution has a closed form if and only if the distribution is Cauchy. The same holds for the quantile function.
+\end{corollary}
+\end{mainresult}
+
+We next let $f$ be the stable density on $\R$ and ask when it satisfies an equation
+\[
+\sum_{j=0}^d p_j(x) f^{(j)}(x)=0\qquad (x\in\R),\qquad
+p_0,\dots,p_d\in\R[x],\quad p_d\ne0 .
+\]
+A smooth function satisfying such an equation is called \emph{D-finite}.
+
+\begin{mainresult}
+\begin{theorem}[Linear differential equations for stable laws]\label{thm:dfinite}
+The density of a stable law is D-finite on $\R$ if and only if
+\[
+\alpha\in\mathbb Q
+\qquad\text{and}\qquad
+(\alpha\ne1\ \text{or}\ \beta=0).
+\]
+The same criterion holds for its distribution function.
+\end{theorem}
+\end{mainresult}
+
+The necessity also holds on each open interval on which the density is positive. For a law supported on one half-line the density vanishes on the other. At rational indices the global equation may be singular at the location parameter. Classical Meijer $G$ and hypergeometric representations give instances of the positive direction.
+
+The final theorem is about transforms. We say that $X$ has a \emph{finite exponential moment} if $\EE[e^{r|X|}]<\infty$ for some $r>0$.
+
+\needspace{12\baselineskip}
+\begin{mainresult}
+\begin{theorem}[Laplace transforms and characteristic functions]\label{thm:B}
+Let $X$ be a random variable whose moments $\EE[|X|^n]$, $n\ge1$, are all finite.
+\begin{enumerate}
+\item[\textup{(i)}] If $X\ge0$, the Laplace transform $s\mapsto\EE[e^{-sX}]$ has a closed form on some interval $(0,\varepsilon)$, $\varepsilon>0$, if and only if $X$ has a finite exponential moment.
+\item[\textup{(ii)}] The real part $t\mapsto\EE[\cos(tX)]$ of the characteristic function has a closed form on some interval $(0,\varepsilon)$, $\varepsilon>0$, if and only if $X$ has a finite exponential moment.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+The reason is simple. The moments of $X$ are, up to sign, the derivatives of the Laplace transform at $0$. If they grow too fast, the Taylor series at $0$ diverges for every $s\neq0$, and we shall see that this is impossible for a function in $\cD$. The condition on the moments cannot be omitted: the L\'evy distribution has no finite moment of order $n\ge1$, and its Laplace transform $e^{-\sqrt{2s}}$ is in $\cD$.
+
+\begin{corollary}\label{cor:LN}
+Let $X$ be nondegenerate lognormal, or have a Weibull distribution with shape parameter less than $1$. Let $Y\ge0$ be a random variable on the same probability space, whose moments are all finite. Then the Laplace transform of $X+Y$ and the real part of its characteristic function have no closed form on any interval $(0,\varepsilon)$.
+\end{corollary}
+
+For example, the Laplace transform of a sum of lognormal variables, independent or not, has no closed form near $0$.
+
+\subsection{What was known and what is new}\label{subsec:new}
+
+Table~\ref{tab:results} summarizes the results. The main tool, Lemma~\ref{lem:DMM}, is a theorem of van den Dries, Macintyre and Marker. With this lemma, some of the results follow quickly from classical expansions. The two cases which need new arguments are the stable distributions on a half-line and those of index $1$.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\isnew}{\textcolor{newcolor}{\textbf{New}}}
+\newcommand{\isknown}{\textit{Known}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm} >{\raggedright\arraybackslash}p{7.7cm}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Tools}}\\
+\midrule
+A function in $\cD$ with an asymptotic power series has a convergent one (Lemma~\ref{lem:DMM}) & \isknown: \cite[Corollary~5.5]{DMM1997}; for more general expansions, \cite[Theorem~2.5]{Soufflet2002}\\
+Expansions of stable densities for $\alpha\ne1$ (Lemma~\ref{lem:exp}) & \isknown: Bergstr\"om~\cite{Bergstrom1952}, Zolotarev~\cite{Zolotarev1986}\\
+Integral formula for stable densities on a half-line & \isknown: \cite{IbragimovChernin1959}, \cite{Zolotarev1964}, \cite{Kanter1975}\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{The density has no closed form}}\\
+\midrule
+$1<\alpha<2$, or $\alpha<1$ and $|\beta|<1$ & \isnew; short proof from the tools above\\
+$\alpha<1$, $|\beta|=1$, $\alpha\ne\frac12$ & \isnew{} (Section~\ref{sec:onesided})\\
+$\alpha=1$, $\beta\ne0$ & \isnew{} (Section~\ref{sec:one})\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Other functions}}\\
+\midrule
+The Gaussian distribution function has no closed form & \isknown: \cite[Theorem~5.11]{DMM1997}\\
+Other distribution functions and quantile functions (Corollary~\ref{cor:cdf}) & \isnew\\
+Polynomial-coefficient linear equations for densities and distribution functions & Rational-index criterion, with the skew case at $\alpha=1$ excluded (Theorem~\ref{thm:dfinite})\\
+Laplace transforms (Theorem~\ref{thm:B}) & \isnew; short proof from Lemma~\ref{lem:DMM}\\
+\bottomrule
+\end{tabular}
+\caption{The results of the paper, and what was known before.}
+\label{tab:results}
+\end{table}
+
+\subsection{Method and plan of the paper}\label{subsec:method}
+
+The proofs of nondefinability have the same three steps, shown in Figure~\ref{fig:scheme}.
+\begin{enumerate}
+\item Choose a point, $0$ or $\infty$, where the function has an expansion in powers.
+\item Prove that the coefficients grow faster than any geometric sequence, so that the power series diverges.
+\item Conclude with Lemma~\ref{lem:DMM} that the function has no closed form.
+\end{enumerate}
+The first example is the Laplace transform of the lognormal distribution (Section~\ref{sec:laplace}). It can be read just after Section~\ref{subsec:asymptotic}, and it contains the main idea of the paper.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+ every node/.style={font=\footnotesize,align=flush center},
+ head/.style={draw,rounded corners=2pt,text width=2.55cm,minimum height=1.05cm,inner sep=3pt,fill=black!6},
+ cell/.style={draw,rounded corners=2pt,text width=2.55cm,minimum height=1.75cm,inner sep=3pt},
+ wide/.style={draw,rounded corners=2pt,minimum height=0.8cm,inner sep=5pt,fill=black!6},
+ ar/.style={-{Stealth[length=4pt]}}]
+\foreach \i/\a/\b/\c in {
+ 0/{Laplace transform\\ $\EE[e^{-sX}]$}/{expansion at $0$,\\ coefficients\\ $(-1)^n\EE[X^n]/n!$}/{convergence would give\\ $\EE[e^{rX}]<\infty$},
+ 1/{$1<\alpha<2$}/{expansion at $\infty$\\ in the powers\\ $x^{-\alpha n-1}$}/{coefficients of size\\ $\Gamma(\alpha n+1)/n!$},
+ 2/{$\alpha<1$\\ $0\le\beta<1$}/{expansion at $0$\\ in the powers $x^{n}$}/{coefficients of size\\ $\Gamma(\frac{n+1}{\alpha})/n!$},
+ 3/{$\alpha<1$\\ $\beta=1$}/{expansion at $\infty$\\ of the density\\ of $X^{-\alpha/(1-\alpha)}$}/{Borel transform\\ with a pole,\\ except if $\alpha=\frac12$},
+ 4/{$\alpha=1$\\ $0<\beta\le1$}/{expansion at $\infty$\\ of $f(x+\frac{2\beta}{\pi}\log x)$}/{identity between\\ the coefficients}}
+{
+ \node[head] (h\i) at (2.98*\i,0) {\a};
+ \node[cell] (m\i) at (2.98*\i,-1.85) {\b};
+ \node[cell] (l\i) at (2.98*\i,-4.05) {\c};
+ \draw[ar] (h\i)--(m\i);
+ \draw[ar] (m\i)--(l\i);
+}
+\node[wide] (d) at (5.96,-5.85) {the power series diverges};
+\foreach \i in {0,...,4} \draw[ar] (l\i.south)--(d);
+\node[wide,text width=5.4cm] (e1) at (2.5,-7.25) {\textbf{Transforms}\\
+Theorem~\ref{thm:B}: all moments finite and no exponential moment imply no closed form near $0$};
+\node[wide,text width=5.4cm] (e2) at (9.42,-7.25) {\textbf{Stable densities}\\
+Theorem~\ref{thm:A}: obstruction beyond the Gaussian, Cauchy and L\'evy cases};
+\node[wide,text width=5.4cm] (e3) at (9.42,-8.8) {\textbf{Distribution and quantile}\\
+Corollary~\ref{cor:cdf}: only the Cauchy case};
+\draw[ar] (d.south west) -- (e1.north);
+\draw[ar] (d.south east) -- (e2.north);
+\draw[ar] (e2) -- node[right,font=\scriptsize]{differentiate / invert} (e3);
+\end{tikzpicture}
+\caption{Structure of the proofs, from top to bottom. Lemma~\ref{lem:DMM} turns divergence into a closed-form obstruction. The case $\beta<0$ follows from $\beta>0$ by symmetry.}
+\label{fig:scheme}
+\end{figure}
+
+We do not suppose that the reader is a specialist of logic, of algebra or of complex analysis. Section~\ref{sec:tools} recalls the definitions and the results which are used. Section~\ref{sec:laplace} proves Theorem~\ref{thm:B}. Sections~\ref{sec:twosided}, \ref{sec:onesided} and~\ref{sec:one} prove Theorem~\ref{thm:A}, and Section~\ref{sec:cdf} proves Corollary~\ref{cor:cdf}. Section~\ref{sec:larger} extends the results to a larger class. The sign $\defeq$ means ``equal by definition''. Table~\ref{tab:notation} contains the notation used in several sections; the other letters are used only in the section, or in the proof, where they are defined.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+$\PP$, $\EE$ & probability, expectation\\
+$S_\alpha(\beta)$, $\varphi$, $f$ & stable distribution of index $\alpha$ and skewness $\beta$, its characteristic function~\eqref{eq:cf} and its density\\
+$\Phi$ & distribution function of the standard normal distribution\\
+$\cD$ & class of the functions with a closed form (Definition~\ref{def:closed})\\
+$\theta$, $\nu$ & $\theta\defeq\arctan(\beta\tan\frac{\pi\alpha}2)$ and $\nu\defeq1/\cos\theta$, for $\alpha\ne1$\\
+$\gamma$ & $\gamma\defeq1/(1-\alpha)$, for $\alpha<1$ (Section~\ref{sec:onesided})\\
+$\kappa$ & $\kappa\defeq2\beta/\pi$, for $\alpha=1$ (Section~\ref{sec:one})\\
+$a_n$, $b_n$, $d_n$, $c_n$ & coefficients of the expansions of Sections~\ref{sec:twosided} (for $\alpha>1$ and $\alpha<1$), \ref{sec:onesided} and~\ref{sec:one}\\
+$\Gamma$, $\St$ & Gamma function, Stirling's series~\eqref{eq:stirling}\\
+$\widehat L$ & Borel transform of the formal series $L$ (Section~\ref{subsec:borel})\\
+$C$ & positive constant, which can change from one statement to another\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Definable sets and o-minimal structures}\label{subsec:omin}
+
+This subsection explains Theorem~\ref{thm:DMM94}. The idea is to work with sets instead of formulas. A function is known when its graph is known, and the usual constructions on functions are simple operations on graphs: unions, intersections, complements, projections. So one starts from the graphs of a few basic functions, and one considers all the sets which can be obtained from them.
+
+\begin{definition}[Structure]\label{def:structure}
+A \emph{structure} on $\R$ is a family $\cS\defeq(\cS_m)_{m\ge1}$, where $\cS_m$ is a collection of subsets of $\R^m$, such that for every $m$:
+\begin{enumerate}
+\item if $M,M'\in\cS_m$, then $M\cup M'$, $M\cap M'$ and $\R^m\setminus M$ are in $\cS_m$;
+\item if $M\in\cS_m$, then $M\times\R$ and $\R\times M$ are in $\cS_{m+1}$;
+\item if $M\in\cS_{m+1}$, then its projection $\{x\in\R^m:(x,y)\in M\text{ for some }y\in\R\}$ is in $\cS_m$;
+\item $\cS_m$ contains the sets $\{x\in\R^m:x_i=x_j\}$, $1\le i<j\le m$; moreover $\cS_1$ contains the sets $\{a\}$, $a\in\R$, $\cS_2$ contains $\{(x,y):x<y\}$, and $\cS_3$ contains the graphs of the sum and of the product.
+\end{enumerate}
+A set is \emph{definable} in $\cS$ if it belongs to some $\cS_m$. A function is definable in $\cS$ if its graph is. The structure \emph{generated} by some functions is the smallest one in which they are definable.
+\end{definition}
+
+The operations have a translation into logic: an intersection is an ``and'', a union is an ``or'', a complement is a ``not'', and a projection is a ``there exists''. So a set is definable if it can be described by a formula written with these words, the basic functions, real constants, $=$ and $<$. For example, the inverse function of $F$ is definable if $F$ is, since its graph is $\{(y,x):y=F(x)\}$. The derivative of a differentiable definable function is definable, because its usual definition, with $\varepsilon$ and $\delta$, is a formula of this kind.
+
+\begin{definition}[o-minimal structure]\label{def:omin}
+A structure $\cS$ is \emph{o-minimal} if every set of $\cS_1$ is a finite union of points and intervals.
+\end{definition}
+
+The letter ``o'' stands for ``order'': the only definable subsets of the line are those which can be described with the order alone. The condition concerns only the subsets of $\R$, but it has strong consequences in all dimensions; see van den Dries~\cite{Dries1998}. For a definable function $F$ of one variable, the sets $\{F=0\}$, $\{F>0\}$ and $\{F'>0\}$ are finite unions of points and intervals. So $F$ is monotone on finitely many intervals which cover its domain, and it has a limit, finite or infinite, at each end point. There are no infinite oscillations.
+
+The structure $\Ran$ is generated by $\exp$ and by the restricted analytic functions. The first part of Theorem~\ref{thm:DMM94} says the following: if a function of one variable is described by a formula with the words ``there exists'', then on finitely many intervals it is also given by an expression without them, as in Definition~\ref{def:closed}. More precisely, \cite[Corollary~4.7]{DMM1994} gives finitely many expressions such that at each point the function is given by one of them. The set of the points where a given expression is valid is definable. The second part of the theorem says that $\Ran$ is o-minimal, so this set is a finite union of points and intervals.
+
+\emph{The sine function.} In an o-minimal structure, the sine is not definable on an unbounded interval, since it has infinitely many isolated zeros there. A structure in which it is definable contains $\pi\Z\cap[a,\infty)$ or $\pi\Z\cap(-\infty,a]$ for some $a$, hence also $\Z$. In this case \emph{every} Borel subset of every $\R^m$ is definable, see Kechris~\cite[37.6]{Kechris1995} and Miller~\cite{Miller2005}. So there is no intermediate situation: with the sine on $\R$, one passes from a structure where the definable functions have finitely many oscillations to a structure where all the Borel functions are definable.
+
+\subsection{Asymptotic series and convergent series}\label{subsec:asymptotic}
+
+Let $(a_n)_{n\ge0}$ be a sequence of real numbers. The symbol $\sum_{n\ge0}a_ny^{-n}$ is a \emph{formal series}: it is only a way to write the sequence, and nothing is said about convergence.
+
+\begin{definition}\label{def:asymptotic}
+A function $F$ has the \emph{asymptotic expansion} $\sum_{n\ge0}a_ny^{-n}$ at $\infty$, written $F(y)\sim\sum_{n\ge0}a_ny^{-n}$, if for every $N\ge1$
+\[
+F(y)=\sum_{n<N}a_ny^{-n}+O(y^{-N})\qquad(y\to\infty).
+\]
+\end{definition}
+
+The coefficients are determined by $F$. The expansions at $0^+$ in powers of $x$ are defined in the same way, with $x=1/y$. In an asymptotic expansion, $N$ is fixed and $y\to\infty$; in a convergent series, $y$ is fixed and $N\to\infty$. An asymptotic expansion can diverge for every $y$. This depends on the growth of the coefficients.
+
+\begin{definition}\label{def:geometric}
+A sequence $(a_n)$ \emph{grows at most geometrically} if there is a constant $C$ such that $|a_n|\le C^n$ for all $n\ge1$.
+\end{definition}
+
+By Cauchy's root test, this means that $\sum a_n\rho^n$ converges for some $\rho>0$, that is, $\sum a_ny^{-n}$ converges for large $y$.
+
+\begin{example}\label{ex:euler}
+Let $F(y)\defeq\int_0^\infty\frac{e^{-\xi}}{1+\xi/y}\dd\xi$ for $y>0$. For $w\ge0$, the geometric sum gives $\big|\frac1{1+w}-\sum_{n<N}(-w)^n\big|\le w^N$. With $w=\xi/y$ and $\int_0^\infty\xi^ne^{-\xi}\dd\xi=n!$,
+\[
+F(y)\sim\sum_{n\ge0}(-1)^n\,n!\,y^{-n} .
+\]
+This series diverges for every $y$. However $F$ is a smooth function, and the first terms give good approximations for large $y$.
+\end{example}
+
+The following result is the main tool of the paper.
+
+\begin{lemma}[van den Dries, Macintyre and Marker {\cite[Corollary~5.5]{DMM1997}}]\label{lem:DMM}
+Let $F\in\cD$ be defined on an interval $(y_0,\infty)$. If $F(y)\sim\sum_{n\ge0}a_ny^{-n}$, then $(a_n)$ grows at most geometrically.
+\end{lemma}
+
+The same is true at $0^+$, with $x=1/y$. The function of Example~\ref{ex:euler} has therefore no closed form.
+
+We do not prove Lemma~\ref{lem:DMM}, but the reason can be explained. A restricted analytic function is given by convergent power series, and the exponential and the logarithm too. When finitely many convergent series are added, multiplied, inverted or composed, the result still converges. So a function which is built in finitely many steps can have an expansion in powers only if this expansion converges. The difficulty is that $\exp$ and $\log$ also produce terms such as $e^{-y}$ or $\log y$, which must be separated from the powers; this is done in~\cite{DMM1997}. Soufflet~\cite[Theorem~2.5]{Soufflet2002} proved a more general theorem at $0^+$, where the terms of the expansion are products of real powers of $x$ and of its iterated logarithms.
+
+The lemma changes a question on formulas into a question on the growth of a sequence. So we shall look for expansions whose coefficients contain factors such as $n!$.
+
+\subsection{Some notions of complex analysis}\label{subsec:complex}
+
+The variable $t$ or $\zeta$ is now complex.
+
+\emph{Analytic functions.} A function is \emph{analytic} in an open set if near each point $t_0$ it is the sum of a power series in $t-t_0$. It is \emph{entire} if it is analytic in $\C$. The Taylor series at $0$ of an entire function converges everywhere. Conversely, if $\sum_{n\ge0}\ell_nt^n$ converges for every $t$, its sum is entire. For example, if $(a_n)$ grows at most geometrically, then $\sum a_nt^n/n!$ is entire, since $\sum C^n|t|^n/n!<\infty$. A limit of analytic functions which is uniform on compact sets is analytic. Two analytic functions on a connected open set which have the same Taylor series at one point are equal.
+
+\emph{Poles.} A point $t_0$ is a \emph{pole} of $F$ if $F$ is analytic near $t_0$, except at $t_0$, and $|F(t)|\to\infty$ as $t\to t_0$. It is \emph{simple} if $(t-t_0)F(t)$ has a finite limit. For example $1/(e^t-1)$ has simple poles at the points $2\pi ik$, $k\in\Z$. A function which is analytic except at poles is \emph{meromorphic}. An entire function has no pole; Section~\ref{sec:onesided} uses this simple fact to obtain a contradiction.
+
+\emph{Powers and logarithms.} For $t\in\C\setminus(-\infty,0]$, written $t=|t|e^{i\psi}$ with $-\pi<\psi<\pi$, let $\arg t\defeq\psi$, $\log t\defeq\log|t|+i\psi$ and $t^a\defeq e^{a\log t}$.
+
+\emph{Integrals along a path.} If $\mathcal C$ is a path in $\C$, given by a piecewise smooth function $r\mapsto\zeta(r)$ on an interval, then
+\[
+\int_{\mathcal C}F(\zeta)\dd\zeta\defeq\int F(\zeta(r))\,\zeta'(r)\dd r .
+\]
+In particular, the integral of a derivative $F'$ is the difference of the values of $F$ at the two ends. \emph{Cauchy's theorem} says that the integral of an analytic function does not change when the path is deformed inside the domain where the function is analytic, with fixed ends. We use it to turn a half-line (Figure~\ref{fig:contours}, left).
+
+\begin{lemma}[Rotation of a half-line]\label{lem:rotation}
+Let $0<\delta\le\frac\pi2$. Let $F$ be continuous on the sector $\{t:t=0\text{ or }-\delta\le\arg t\le0\}$ and analytic in its interior. Suppose that $|F(t)|\le Ce^{-c|t|^a}$ on this sector, with constants $C,c,a>0$. Then
+\[
+\int_0^\infty F(t)\dd t=e^{-i\delta}\int_0^\infty F(\rho e^{-i\delta})\dd\rho .
+\]
+\end{lemma}
+\begin{proof}
+By Cauchy's theorem, the integral of $F$ from $0$ to $\rho_0$ on the real axis is equal to the integral along the segment from $0$ to $\rho_0e^{-i\delta}$, and then along the arc from $\rho_0e^{-i\delta}$ to $\rho_0$. The arc has length $\delta\rho_0$, so its contribution is at most $\delta\rho_0\,Ce^{-c\rho_0^a}$, which tends to $0$ as $\rho_0\to\infty$.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=5pt]}]
+\begin{scope}
+\draw[black!45] (-0.6,0)--(5.2,0) (0,-2.6)--(0,0.8);
+\draw[line width=1.1pt,->] (0,0)--(2.4,0); \draw[line width=1.1pt] (2.4,0)--(4.2,0);
+\draw[closedcolor,line width=1.1pt,->] (0,0)--(-28:2.4); \draw[closedcolor,line width=1.1pt] (-28:2.4)--(-28:4.2);
+\draw[dashed,->] (-28:4.2) arc (-28:-12:4.2); \draw[dashed] (-12:4.2) arc (-12:0:4.2);
+\draw (1.1,0) arc (0:-28:1.1); \node at (-14:1.35) {$\delta$};
+\node[above] at (4.2,0) {$\rho_0$};
+\node[below] at (-28:4.35) {$\rho_0e^{-i\delta}$};
+\node[above left] at (0,0) {$0$};
+\end{scope}
+\begin{scope}[xshift=10.8cm,yshift=-0.9cm]
+\draw[black!45] (-0.1,-1.5)--(-0.1,1.6);
+\draw[black!45] (-0.1,0)--(1.8,0);
+\draw[line width=2pt,black!30] (-4.1,0)--(-0.1,0);
+\draw[closedcolor,line width=1.1pt] (-4.1,-0.45)--(-0.1,-0.45) arc (-90:90:0.45)--(-4.1,0.45);
+\draw[closedcolor,line width=1.1pt,->] (-4.1,-0.45)--(-2.1,-0.45);
+\draw[closedcolor,line width=1.1pt,->] (-0.1,0.45)--(-2.1,0.45);
+\fill (-0.1,0) circle (1.4pt); \node[below right=-1pt] at (-0.12,0.02) {$0$};
+\node[above] at (-2.6,0.5) {$\cH$};
+\node[left] at (-4.1,0) {$-\infty$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the half-line $(0,\infty)$ is replaced by the half-line in orange; the integral on the dashed arc tends to $0$. Right: the Hankel contour $\cH$ comes from $-\infty$ below the negative real axis, goes around $0$, and returns to $-\infty$ above the axis.}
+\label{fig:contours}
+\end{figure}
+
+\subsection{The Gamma function}\label{subsec:gamma}
+
+For $\Ree a>0$ let $\Gamma(a)\defeq\int_0^\infty\xi^{a-1}e^{-\xi}\dd\xi$. Then $\Gamma(a+1)=a\,\Gamma(a)$ and $\Gamma(n+1)=n!$. By the change of variable $\xi=zy$,
+\begin{equation}\label{eq:gammaint}
+\int_0^\infty y^{a-1}e^{-zy}\dd y=\Gamma(a)\,z^{-a}\qquad(\Ree a>0)
+\end{equation}
+for $z>0$, and then for $\Ree z>0$, since both sides are analytic in $z$. The relation $\Gamma(a)=\Gamma(a+1)/a$ extends $\Gamma$ to a meromorphic function in $\C$, with poles at $0,-1,-2,\dots$ and without zeros. So $1/\Gamma$ is entire. We use four classical facts; see~\cite[Chapter~5]{DLMF}.
+
+\emph{Stirling's series.} Let $B_2=\frac16$, $B_4=-\frac1{30},\dots$ be the Bernoulli numbers, defined by $\frac\tau{e^\tau-1}=1-\frac\tau2+\sum_{n\ge1}B_{2n}\frac{\tau^{2n}}{(2n)!}$, and let $\St$ be the formal series
+\begin{equation}\label{eq:stirling}
+\St(z)\defeq\sum_{n\ge1}\frac{B_{2n}}{2n(2n-1)}\,z^{1-2n} .
+\end{equation}
+Then, as an asymptotic expansion for $z\to\infty$,
+\begin{equation}\label{eq:loggamma}
+\log\Gamma(1+z)\sim\big(z+\tfrac12\big)\log z-z+\tfrac12\log(2\pi)+\St(z) .
+\end{equation}
+
+\emph{Growth.} By~\eqref{eq:loggamma}, $\log\Gamma(\lambda n+b)=\lambda n\log n+O(n)$ for all $\lambda>0$ and $b\in\R$. So for $\lambda>1$, the sequence $\Gamma(\lambda n+b)/n!$ grows faster than any geometric sequence.
+
+\emph{Duplication formula.} $\Gamma(z)\,\Gamma(z+\frac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)$.
+
+\emph{Hankel's formula.} Let $\cH$ be the \emph{Hankel contour} of Figure~\ref{fig:contours}, on the right. For every $a\in\C$,
+\begin{equation}\label{eq:hankel}
+\frac1{\Gamma(a)}=\frac1{2\pi i}\int_\cH e^\zeta\,\zeta^{-a}\dd\zeta .
+\end{equation}
+The integral converges because $|e^\zeta|=e^{\Ree\zeta}$ is very small at both ends of $\cH$. The contour cannot be closed across the negative axis, where $\zeta^{-a}$ is discontinuous if $a$ is not an integer.
+
+\subsection{The Borel transform}\label{subsec:borel}
+
+A series with coefficients of size $n!$ diverges. The Borel transform divides the coefficients by factorials, in order to obtain a convergent series.
+
+\begin{definition}\label{def:borel}
+Let $L=\sum_{n\ge1}\ell_np^{-n}$ be a formal series in $p^{-1}$, without constant term. Its \emph{Borel transform} is the formal series
+\[
+\widehat L(\tau)\defeq\sum_{n\ge1}\ell_n\,\frac{\tau^{n-1}}{(n-1)!} .
+\]
+\end{definition}
+
+The choice of the factorial comes from the Laplace transform: $\int_0^\infty e^{-p\tau}\frac{\tau^{n-1}}{(n-1)!}\dd\tau=p^{-n}$ by~\eqref{eq:gammaint}. So the Borel transform is the inverse of the Laplace transform, applied to each term. In Example~\ref{ex:euler}, the series $\sum_{n\ge0}(-1)^nn!\,p^{-n-1}$ has the Borel transform $\sum_{n\ge0}(-\tau)^n=\frac1{1+\tau}$. The factorials have disappeared, and what remains of the divergence is a pole at $\tau=-1$. This is the general principle: the series $L$ grows at most geometrically only if $\widehat L$ is entire, and a pole of $\widehat L$ shows that $L$ diverges.
+
+We need two properties.
+
+\emph{Products.} The \emph{convolution} of two functions is $(u*v)(\tau)\defeq\int_0^\tau u(\tau')\,v(\tau-\tau')\dd\tau'$. Since $\int_0^\tau\frac{\tau'^{m-1}}{(m-1)!}\frac{(\tau-\tau')^{n-1}}{(n-1)!}\dd\tau'=\frac{\tau^{m+n-1}}{(m+n-1)!}$, the Borel transform of the product $LL'$ is $\widehat L*\widehat{L'}$.
+
+\emph{Watson's lemma} \cite[\S2.3(ii)]{DLMF}. Let $u$ be a function on $(0,\infty)$ such that $\int_0^\infty e^{-p_0\tau}|u(\tau)|\dd\tau<\infty$ for some $p_0>0$, and let $\lambda>0$. If $u(\tau)=\tau^{\lambda-1}\sum_{n\ge0}\ell_n\tau^n$ for small $\tau$, with a convergent series, then as $p\to\infty$ the expansion can be integrated term by term:
+\begin{equation}\label{eq:watson}
+\int_0^\infty e^{-p\tau}u(\tau)\dd\tau\sim\sum_{n\ge0}\ell_n\,\Gamma(n+\lambda)\,p^{-n-\lambda} .
+\end{equation}
+For $\lambda=1$ this says that the Borel transform of the right side is the Taylor series of $u$ at $0$.
+
+\subsection{The density of a stable distribution}\label{subsec:density}
+
+Let $f$ be the density of $S_\alpha(\beta)$. The characteristic function~\eqref{eq:cf} is integrable, and $\varphi(-t)$ is the complex conjugate of $\varphi(t)$. So Fourier's inversion formula gives
+\begin{equation}\label{eq:inversion}
+f(x)=\frac1{2\pi}\int_{-\infty}^\infty e^{-itx}\varphi(t)\dd t=\frac1\pi\Ree\int_0^\infty e^{-itx}\varphi(t)\dd t .
+\end{equation}
+
+\emph{Reductions.} If $X$ has the density $f$, then $\sigma X+\mu$ has the density $\frac1\sigma f(\frac{x-\mu}\sigma)$, which is in $\cD$ if and only if $f$ is. So it is sufficient to study the distributions $S_\alpha(\beta)$. By~\eqref{eq:cf}, if $X$ has the distribution $S_\alpha(\beta)$, then $-X$ has the distribution $S_\alpha(-\beta)$. So we may also suppose that $\beta\ge0$.
+
+\emph{Notation for $\alpha\ne1$.} Let
+\begin{equation}\label{eq:theta}
+\theta\defeq\arctan\Big(\beta\tan\frac{\pi\alpha}2\Big)\in\Big(-\frac\pi2,\frac\pi2\Big),\qquad \nu\defeq\frac1{\cos\theta}\ge1 .
+\end{equation}
+Since $1-i\tan\theta=\nu e^{-i\theta}$, \eqref{eq:cf} becomes
+\begin{equation}\label{eq:cftheta}
+\varphi(t)=\exp\big(-\nu e^{-i\theta}t^\alpha\big)\qquad(t>0),
+\end{equation}
+and this formula defines $\varphi(t)$ for all $t\in\C\setminus(-\infty,0]$.
+
+\emph{Where is the obstruction?} Theorem~\ref{thm:A} is about the density on the whole line. On a compact interval there is no obstruction, except perhaps at $0$.
+
+\begin{proposition}\label{prop:local}
+The density of $S_\alpha(\beta)$ is analytic near every point of $\R$ if $\alpha\ge1$, and near every point of $\R\setminus\{0\}$ if $\alpha<1$. So its restriction to a compact interval, which does not contain $0$ if $\alpha<1$, belongs to $\cD$.
+\end{proposition}
+\begin{proof}
+The second statement follows from the first, since such a restriction is a restricted analytic function after a change of scale. If $\alpha>1$, then $|\varphi(t)|=e^{-|t|^\alpha}$, and the first integral in~\eqref{eq:inversion} converges for all $x\in\C$, uniformly on compact sets. So $f$ is entire. If $\alpha=1$ and $\beta=0$, then $f(x)=1/(\pi(1+x^2))$. If $\alpha=1$ and $\beta>0$, then $f$ is entire by~\eqref{eq:rep} below. Let now $\alpha<1$ and $x_0>0$, and let $I(x)\defeq\int_0^\infty e^{-itx}\varphi(t)\dd t$ for $x>0$. Choose $\delta>0$ such that $|\theta|+\alpha\delta<\frac\pi2$. For $-\delta\le\arg t\le0$ we have $|e^{-itx}|\le1$ and, by~\eqref{eq:cftheta}, $|\varphi(t)|\le e^{-c|t|^\alpha}$ with a constant $c>0$. So by Lemma~\ref{lem:rotation} the half-line $(0,\infty)$ can be replaced by the half-line $t=\rho e^{-i\delta}$. There $|e^{-itx}|=e^{-\rho x\sin\delta}$ for $x>0$, and for complex $x$ close to $x_0$ we have $|e^{-itx}|\le e^{-\rho x_0\sin(\delta)/2}$. So the new integral converges uniformly for complex $x$ near $x_0$, and $I$ is analytic there. The function $x\mapsto\overline{I(\overline x)}$ is also analytic, and $f(x)=\frac1{2\pi}\big(I(x)+\overline{I(\overline x)}\big)$ for real $x$. For $x_0<0$ we turn the half-line in the other direction.
+\end{proof}
+
+So for $\alpha\ge1$ we must look at the density near $\infty$. For $\alpha<1$ we must look at it near $0$, because there is no obstruction at $\infty$: it is classical that $f(x)$ is then, for every $x>0$, the sum of a convergent series in the powers $x^{-\alpha n-1}$, $n\ge1$; see~\cite{Bergstrom1952,Zolotarev1986}.
+
+\section{Laplace transforms}\label{sec:laplace}
+
+\subsection{The idea on an example}
+
+Let $X\defeq e^Z$, where $Z$ is a standard Gaussian variable. Then $X$ has the lognormal distribution, and its moments are $\EE[X^n]=\EE[e^{nZ}]=e^{n^2/2}$. We expand the exponential: at least formally,
+\begin{equation}\label{eq:LNseries}
+\EE[e^{-sX}]\sim\sum_{n\ge0}\frac{(-1)^n}{n!}\,e^{n^2/2}\,s^n\qquad(s\to0^+).
+\end{equation}
+The proof below shows that this is an asymptotic expansion. Since $e^{n^2/2}/n!$ grows faster than any geometric sequence, the series diverges for every $s\ne0$. By Lemma~\ref{lem:DMM} the Laplace transform is not in $\cD$. This is the whole proof for the lognormal distribution.
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+(i) For $w\ge0$ and $N\ge1$, Taylor's formula gives $\big|e^{-w}-\sum_{n<N}\frac{(-w)^n}{n!}\big|\le\frac{w^N}{N!}$. We put $w=sX$ and take expectations:
+\[
+\Big|\EE[e^{-sX}]-\sum_{n<N}\frac{(-1)^n\EE[X^n]}{n!}\,s^n\Big|\le\frac{\EE[X^N]}{N!}\,s^N\qquad(s>0).
+\]
+This is an asymptotic expansion at $0^+$. Suppose that the Laplace transform is in $\cD$ on $(0,\varepsilon)$. By Lemma~\ref{lem:DMM} there is $\rho>0$ such that $\sum_n\EE[X^n]\rho^n/n!<\infty$. All the terms are nonnegative, so the sum and the expectation can be exchanged, by Tonelli's theorem:
+\[
+\EE[e^{\rho X}]=\sum_{n\ge0}\frac{\EE[X^n]}{n!}\,\rho^n<\infty .
+\]
+So $X$ has a finite exponential moment. Conversely, if $\EE[e^{rX}]<\infty$ with $r>0$, then $\EE[e^{-sX}]$ is defined and analytic for complex $s$ with $|s|<r$. Its restriction to $(0,\frac r2)$ is a restricted analytic function after a change of scale, so it is in $\cD$.
+
+(ii) We use $\big|\cos w-\sum_{n<N}(-1)^n\frac{w^{2n}}{(2n)!}\big|\le\frac{w^{2N}}{(2N)!}$ for $w\in\R$. As in (i), if $t\mapsto\EE[\cos(tX)]$ is in $\cD$ on $(0,\varepsilon)$, there is $\rho>0$ such that
+\[
+\EE[\cosh(\rho X)]=\sum_{n\ge0}\frac{\EE[X^{2n}]}{(2n)!}\,\rho^{2n}<\infty ,
+\]
+and $e^{\rho|X|}\le2\cosh(\rho X)$. The converse is proved as in (i). \qed
+
+\subsection{Proof of Corollary~\ref{cor:LN}}
+
+The moments of $X+Y$ are finite by Minkowski's inequality. The variable $X$ has no finite exponential moment, and $\EE[e^{r(X+Y)}]\ge\EE[e^{rX}]=\infty$ for every $r>0$. So Theorem~\ref{thm:B} applies to $X+Y$. \qed
+
+\section{Stable densities: the explicit cases, and the two-sided cases with \texorpdfstring{$\alpha\ne1$}{alpha different from 1}}\label{sec:twosided}
+
+The Gaussian, Cauchy and L\'evy densities, given in Section~\ref{subsec:stable}, are in $\cD$. For the L\'evy density we use two intervals: it is $0$ for $x\le0$. It remains to prove that in all the other cases with $0\le\beta\le1$ the density $f$ of $S_\alpha(\beta)$ is not in $\cD$. This section treats the simplest cases, where the coefficients of the expansion are explicit:
+\begin{itemize}
+\item $1<\alpha<2$. We expand $\varphi$ in powers of $t^\alpha$ in~\eqref{eq:inversion}, which gives an expansion of $f$ at $\infty$.
+\item $0<\alpha<1$ and $\beta<1$. We expand $e^{-itx}$ in powers of $x$, which gives an expansion of $f$ at $0$.
+\end{itemize}
+These expansions are classical, see~\cite{Bergstrom1952} and~\cite{Zolotarev1986}. We include the proof, because we need them for all $\beta$ and with explicit coefficients.
+
+\begin{lemma}\label{lem:exp}
+Let $\theta$ and $\nu$ be as in~\eqref{eq:theta}, and let $\omega\defeq\frac{\pi\alpha}2+\theta$ and $\chi\defeq\frac\pi2-\frac\theta\alpha$.
+\begin{enumerate}
+\item[\textup{(a)}] If $1<\alpha<2$, then for every $N\ge1$, as $x\to\infty$,
+\[
+f(x)=\sum_{1\le n<N}a_n\,x^{-\alpha n-1}+O(x^{-\alpha N-1}),\qquad
+a_n\defeq\frac{(-1)^{n-1}\nu^n}\pi\,\frac{\Gamma(\alpha n+1)}{n!}\,\sin(n\omega) .
+\]
+For $0<\alpha<1$ the series with these same coefficients converges and equals $f(x)$ for every $x>0$.
+\item[\textup{(b)}] If $0<\alpha<1$, then for every $N\ge1$, as $x\to0^+$,
+\[
+f(x)=\sum_{n<N}b_n\,x^n+O(x^N),\qquad
+b_n\defeq\frac{\nu^{-(n+1)/\alpha}}{\pi\alpha}\,\frac{\Gamma(\frac{n+1}\alpha)}{n!}\,\sin((n+1)\chi) .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose $\delta>0$ such that $|\theta|+\alpha\delta<\frac\pi2$. For $-\delta\le\arg t\le0$, the argument of $w\defeq\nu e^{-i\theta}t^\alpha$ is between $-\theta-\alpha\delta$ and $-\theta$, so $\Ree w\ge c|t|^\alpha$ with a constant $c>0$; moreover $|e^{-itx}|\le1$. By Lemma~\ref{lem:rotation} we can integrate in~\eqref{eq:inversion} along the half-line $t=\rho e^{-i\delta}$, where $|e^{-itx}|=e^{-\rho x\sin\delta}$. For $\Ree w\ge0$ we have $\big|e^{-w}-\sum_{n<N}\frac{(-w)^n}{n!}\big|\le\frac{|w|^N}{N!}$. So the error is at most
+\[
+\frac{\nu^N}{\pi N!}\int_0^\infty\rho^{\alpha N}e^{-\rho x\sin\delta}\dd\rho=O(x^{-\alpha N-1}).
+\]
+By~\eqref{eq:gammaint} with $z=ixe^{-i\delta}$, whose real part $x\sin\delta$ is positive, the term of index $n$ is
+\[
+\frac1\pi\Ree\Big[\frac{(-\nu)^ne^{-in\theta}}{n!}\,\Gamma(\alpha n+1)\,(ix)^{-\alpha n-1}\Big]
+=\frac{(-\nu)^n\,\Gamma(\alpha n+1)}{\pi\,n!}\,\cos\Big(n\omega+\frac\pi2\Big)\,x^{-\alpha n-1} .
+\]
+This is $a_nx^{-\alpha n-1}$ for $n\ge1$, and $0$ for $n=0$. For $0<\alpha<1$ the same contour rotation applies. On the rotated ray the absolute sum of the series under the Fourier integral is bounded by $\exp(\nu\rho^\alpha-x\rho\sin\delta)$, which is integrable for every $x>0$. Thus the full series can be integrated term by term.
+
+(b) Since $\Ree(\nu e^{-i\theta})=1$, we have $|\varphi(t)|=e^{-t^\alpha}$ for $t>0$. We use $\big|e^{-itx}-\sum_{n<N}\frac{(-itx)^n}{n!}\big|\le\frac{(tx)^N}{N!}$ in~\eqref{eq:inversion}. The error is $O(x^N)$. With $y=t^\alpha$ and~\eqref{eq:gammaint},
+\[
+\int_0^\infty t^n\varphi(t)\dd t=\frac1\alpha\,\Gamma\Big(\frac{n+1}\alpha\Big)\,\nu^{-(n+1)/\alpha}\,e^{i(n+1)\theta/\alpha} .
+\]
+The formula for $b_n$ follows from $\Ree\big[(-i)^ne^{i(n+1)\theta/\alpha}\big]=\cos\big(\frac{(n+1)\theta}\alpha-\frac{n\pi}2\big)=\sin((n+1)\chi)$.
+\end{proof}
+
+The factors $\Gamma(\alpha n+1)/n!$ and $\Gamma(\frac{n+1}\alpha)/n!$ grow faster than any geometric sequence, by Section~\ref{subsec:gamma}. The only thing to check is that the sines do not make the coefficients small.
+
+\begin{proposition}\label{prop:twosided}
+If $1<\alpha<2$, or if $0<\alpha<1$ and $0\le\beta<1$, then $f\notin\cD$.
+\end{proposition}
+\begin{proof}
+If $0<\omega<\pi$, then $|\sin(n\omega)|\ge\frac12\sin\omega$ for infinitely many $n$. Indeed
+\[
+\sin\omega=\sin((n+1)\omega-n\omega)\le|\sin((n+1)\omega)|+|\sin(n\omega)| .
+\]
+
+Let $1<\alpha<2$. Then $\tan\frac{\pi\alpha}2<0$, so $\frac{\pi\alpha}2-\pi\le\theta\le0$, and $\omega$ is between $\pi\alpha-\pi$ and $\frac{\pi\alpha}2$. Hence $0<\omega<\pi$, and $(a_n)$ does not grow at most geometrically. By Lemma~\ref{lem:exp}(a), the function $y\mapsto y^{1/\alpha}f(y^{1/\alpha})$ has the asymptotic expansion $\sum_{n\ge1}a_ny^{-n}$ at $\infty$. By Lemma~\ref{lem:DMM} it is not in $\cD$. So $f\notin\cD$, because $\cD$ contains the powers and is stable under composition and products.
+
+Let $0<\alpha<1$ and $0\le\beta<1$. Then $0\le\theta<\frac{\pi\alpha}2$ and $0<\chi\le\frac\pi2$. By the same inequality with $\chi$ instead of $\omega$, $(b_n)$ does not grow at most geometrically. By Lemma~\ref{lem:DMM} at $0^+$, $f\notin\cD$.
+\end{proof}
+
+\section{Stable densities on a half-line}\label{sec:onesided}
+
+Let now $0<\alpha<1$ and $\beta=1$. Then $\theta=\frac{\pi\alpha}2$ and $\chi=0$: all the coefficients $b_n$ of Lemma~\ref{lem:exp} are zero. This does not contradict anything. The variable is positive, and its density tends to $0$ faster than every power of $x$ as $x\to0^+$, as for the L\'evy density $\frac1{\sqrt{2\pi}}x^{-3/2}e^{-1/(2x)}$.
+
+\begin{proposition}\label{prop:onesided}
+Let $0<\alpha<1$ and $\beta=1$. If $f\in\cD$, then $\alpha=\frac12$.
+\end{proposition}
+
+The section contains the proof. The plan is the following. We first remove the exponential factor; what remains has an expansion in powers, with coefficients $d_n$ (Step~1). These coefficients are not explicit, but they are related to the moments, which are quotients of Gamma functions (Step~2). If $f\in\cD$, the $d_n$ grow at most geometrically, and a certain Borel transform is entire (Step~3). But this Borel transform can also be computed from Stirling's series, and it has a pole, except if $\alpha=\frac12$ (Step~4).
+
+Let $X$ have the distribution $S_\alpha(1)$. It is known that $X\ge0$ almost surely, see~\cite{Nolan2020}. By~\eqref{eq:cftheta}, $\EE[e^{itX}]=\exp(-\nu(-it)^\alpha)$ for $t>0$. Both sides are analytic in $t$ for $\Imm t>0$ and continuous up to the real axis, so we may take $t=is$, which gives $\EE[e^{-sX}]=e^{-\nu s^\alpha}$. After multiplication of $X$ by a constant, we may suppose that
+\begin{equation}\label{eq:laplace}
+\EE[e^{-sX}]=e^{-s^\alpha}\qquad(s\ge0).
+\end{equation}
+Let
+\[
+\gamma\defeq\frac1{1-\alpha}>1,\qquad V\defeq X^{-\alpha/(1-\alpha)},\qquad
+A(u)\defeq\frac{(\sin\alpha u)^{\alpha/(1-\alpha)}\,\sin((1-\alpha)u)}{(\sin u)^{1/(1-\alpha)}}\quad(0<u<\pi).
+\]
+The power in the definition of $V$ is chosen so that the exponential factor becomes $e^{-A(0)v}$. Suppose that $f\in\cD$. Then the density $g$ of $V$ is also in $\cD$, since it is obtained from $f$ by a change of variable with powers.
+
+\medskip
+\emph{Step 1: an expansion for the density of $V$.} Ibragimov and Chernin~\cite{IbragimovChernin1959} and Zolotarev~\cite{Zolotarev1964} gave an integral formula for $f$. In the form of Kanter~\cite[Theorem~4.1]{Kanter1975}, it says that $V$ has the same distribution as $T/A(U)$, where $T$ and $U$ are independent, $T$ is exponential with mean $1$ and $U$ is uniform on $(0,\pi)$. Given $U=u$, $T/A(u)$ has the density $A(u)e^{-vA(u)}$, so
+\begin{equation}\label{eq:g}
+g(v)=\frac1\pi\int_0^\pi A(u)\,e^{-vA(u)}\dd u\qquad(v>0).
+\end{equation}
+For large $v$ the main contribution comes from the minimum of $A$. We show that this minimum is at $u=0$. The function $A$ extends to an even analytic function near $0$. From $\log\frac{\sin cu}{cu}=-\frac{c^2u^2}6+O(u^4)$ we get
+\[
+A(0)=(1-\alpha)\,\alpha^{\alpha/(1-\alpha)}>0,\qquad \log A(u)=\log A(0)+\frac\alpha2u^2+O(u^4).
+\]
+Moreover $A$ is increasing on $(0,\pi)$, because
+\[
+(1-\alpha)\frac{A'(u)}{A(u)}=\alpha\cdot\alpha\cot(\alpha u)+(1-\alpha)\cdot(1-\alpha)\cot((1-\alpha)u)-\cot u>0 .
+\]
+Indeed $\lambda\mapsto\lambda\cot(\lambda u)$ is strictly decreasing on $(0,1]$, so $\alpha\cot(\alpha u)$ and $(1-\alpha)\cot((1-\alpha)u)$ are both larger than $\cot u$, and so is their average with the weights $\alpha$ and $1-\alpha$. Finally $A(u)\to\infty$ as $u\to\pi$. So $z\defeq A(u)-A(0)$ can be taken as a new variable, and
+\[
+g(v)=\frac{e^{-A(0)v}}\pi\int_0^\infty e^{-vz}\,(A(0)+z)\,\frac{\mathrm du}{\mathrm dz}\dd z .
+\]
+For small $u$, $z$ is $\frac{\alpha A(0)}2u^2$ plus higher even powers of $u$. So $u$ is $\sqrt z$ times a convergent power series in $z$, and $\frac{\mathrm du}{\mathrm dz}$ is $z^{-1/2}$ times such a series, with a positive first coefficient. Watson's lemma~\eqref{eq:watson}, with $\lambda=\frac12$, gives real numbers $d_n$, with $d_0>0$, such that
+\begin{equation}\label{eq:gexp}
+e^{A(0)v}\,v^{1/2}\,g(v)\sim\sum_{n\ge0}d_n\,v^{-n}\qquad(v\to\infty).
+\end{equation}
+The function on the left is in $\cD$. By Lemma~\ref{lem:DMM}, there is a constant $C$ such that
+\begin{equation}\label{eq:geo}
+|d_n|\le C^n\qquad(n\ge1).
+\end{equation}
+
+\medskip
+\emph{Step 2: the moments.} For $a>0$ we multiply~\eqref{eq:laplace} by $s^{a-1}$ and integrate. By~\eqref{eq:gammaint}, $\Gamma(a)\,\EE[X^{-a}]=\int_0^\infty s^{a-1}e^{-s^\alpha}\dd s=\frac1\alpha\Gamma(\frac a\alpha)$, that is
+\[
+\EE[X^{-a}]=\frac{\Gamma(1+\frac a\alpha)}{\Gamma(1+a)} .
+\]
+Let $p>0$ and $a\defeq\frac{\alpha p}{1-\alpha}=(\gamma-1)p$. Then $\frac a\alpha=\gamma p$, and $\EE[V^p]=\Gamma(1+\gamma p)/\Gamma(1+(\gamma-1)p)$. We compare this moment with the one of the first term of~\eqref{eq:gexp}: $\int_0^\infty v^p\,e^{-A(0)v}v^{-1/2}\dd v=\Gamma(p+\frac12)A(0)^{-p-1/2}$. So let
+\begin{equation}\label{eq:Rdef}
+R(p)\defeq\frac{A(0)^{p+1/2}}{\Gamma(p+\frac12)}\,\EE[V^p]=\frac{A(0)^{p+1/2}\,\Gamma(1+\gamma p)}{\Gamma(1+(\gamma-1)p)\,\Gamma(p+\frac12)} .
+\end{equation}
+In $\EE[V^p]=\int_0^\infty v^pg(v)\dd v$ we replace $g$ by its expansion. The integral on a bounded interval $(0,v_0)$ is at most $v_0^p$, which is negligible compared with $\Gamma(p+\frac12)A(0)^{-p-1/2}$. So for every $N\ge1$, as $p\to\infty$,
+\begin{equation}\label{eq:R}
+R(p)=\sum_{n<N}\frac{d_n\,A(0)^n}{(p-\frac12)(p-\frac32)\cdots(p-n+\frac12)}+O(p^{-N}).
+\end{equation}
+In particular $R(p)\to d_0$.
+
+\medskip
+\emph{Step 3: a Borel transform which is entire.} Each fraction in~\eqref{eq:R} can be expanded in powers of $p^{-1}$. Let $1+Q$ be the formal series in $p^{-1}$ which is the asymptotic expansion of $R(p)/d_0$; so $Q$ has no constant term. We compute $\widehat Q$. For $n\ge1$ and $p>n-\frac12$, the change of variable $y=e^{-\tau}$ and the formula $\int_0^1y^{a-1}(1-y)^{n-1}\dd y=\Gamma(a)\Gamma(n)/\Gamma(a+n)$ give
+\[
+\int_0^\infty e^{-p\tau}\,e^{\tau/2}\,\frac{(e^\tau-1)^{n-1}}{(n-1)!}\dd\tau=\frac1{(p-\frac12)(p-\frac32)\cdots(p-n+\frac12)} .
+\]
+By Watson's lemma, the Borel transform of the right side is the Taylor series of $e^{\tau/2}(e^\tau-1)^{n-1}/(n-1)!$. So
+\[
+\widehat Q(\tau)=\sum_{n\ge1}\frac{d_n\,A(0)^n}{d_0}\,e^{\tau/2}\,\frac{(e^\tau-1)^{n-1}}{(n-1)!} .
+\]
+This is an identity between formal series: the coefficient of $\tau^j$ contains only the terms with $n\le j+1$. By~\eqref{eq:geo} the series converges uniformly on every compact subset of $\C$. So $\widehat Q$ is entire.
+
+Let $\Lambda\defeq\log(1+Q)=\sum_{n\ge1}\frac{(-1)^{n-1}}nQ^n$, as a formal series in $p^{-1}$. By the rule for the products, $\widehat\Lambda=\sum_{n\ge1}\frac{(-1)^{n-1}}n\,\widehat Q^{*n}$, where $\widehat Q^{*n}$ is the convolution of $n$ factors equal to $\widehat Q$. If $|\widehat Q|\le M$ on the disc $|\tau|\le\tau_0$, then by induction on $n$
+\[
+|\widehat Q^{*n}(\tau)|\le M^n\,\frac{|\tau|^{n-1}}{(n-1)!}\qquad(|\tau|\le\tau_0).
+\]
+So this series also converges uniformly on every disc, and $\widehat\Lambda$ is entire.
+
+\medskip
+\emph{Step 4: this Borel transform has a pole if $\alpha\ne\frac12$.} By~\eqref{eq:loggamma} and the duplication formula,
+\[
+\log\Gamma\big(z+\tfrac12\big)\sim z\log z-z+\tfrac12\log(2\pi)+\St(2z)-\St(z).
+\]
+We take the logarithm of~\eqref{eq:Rdef} and use these expansions. The result has the form $\Lambda$ plus a combination of $p\log p$, $p$, $\log p$ and a constant. Since $\log(R(p)/d_0)\to0$, all these other terms cancel, and
+\begin{equation}\label{eq:LambdaJ}
+\Lambda=\St(\gamma p)-\St((\gamma-1)p)-\St(2p)+\St(p) .
+\end{equation}
+By~\eqref{eq:stirling} and the definition of the Bernoulli numbers, the Borel transform of $\St(p)$ is
+\[
+h(\tau)\defeq\sum_{n\ge1}\frac{B_{2n}}{2n(2n-1)}\,\frac{\tau^{2n-2}}{(2n-2)!}=\sum_{n\ge1}\frac{B_{2n}}{(2n)!}\,\tau^{2n-2}=\frac1{\tau^2}\Big(\frac\tau{e^\tau-1}-1+\frac\tau2\Big).
+\]
+This function is meromorphic, with simple poles at the points $2\pi ik$, $k\in\Z$, $k\ne0$. For $\lambda>0$ the Borel transform of $\St(\lambda p)$ is $\frac1\lambda h(\frac\tau\lambda)$, with simple poles at the points $2\pi ik\lambda$. So
+\begin{equation}\label{eq:Lambda}
+\widehat\Lambda(\tau)=\frac1\gamma\,h\Big(\frac\tau\gamma\Big)-\frac1{\gamma-1}\,h\Big(\frac\tau{\gamma-1}\Big)-\frac12\,h\Big(\frac\tau2\Big)+h(\tau) .
+\end{equation}
+The poles of the four terms which are the closest to $0$ have the moduli $2\pi\gamma$, $2\pi(\gamma-1)$, $4\pi$ and $2\pi$. Recall that $\gamma>1$.
+\begin{itemize}
+\item If $1<\gamma<2$, the smallest of these numbers is $2\pi(\gamma-1)$, and it appears only once. So the pole of the second term at $2\pi i(\gamma-1)$ is not cancelled.
+\item If $\gamma>2$, the smallest is $2\pi$, and it appears only once. So the pole of the last term at $2\pi i$ is not cancelled.
+\end{itemize}
+In both cases $\widehat\Lambda$ has a pole, but it is entire by Step~3. This is a contradiction. So $\gamma=2$, that is $\alpha=\frac12$. This proves Proposition~\ref{prop:onesided}. \qed
+
+\smallskip
+\begin{remark}
+For $\gamma=2$ the four terms of~\eqref{eq:Lambda} cancel. This is the duplication formula, and it corresponds to the L\'evy distribution.
+\end{remark}
+
+\section{Stable densities of index one}\label{sec:one}
+
+\begin{proposition}\label{prop:one}
+If $\alpha=1$ and $0<\beta\le1$, then $f\notin\cD$.
+\end{proposition}
+
+The section contains the proof. The difficulty is now in the logarithm of the characteristic function~\eqref{eq:cf}: the expansion of $f$ at $\infty$ contains the terms $x^{-n}(\log x)^j$, and not only powers. A translation by $\kappa\log x$, where $\kappa\defeq2\beta/\pi>0$, removes the logarithms (Step~2). The new coefficients $c_n$ are given by integrals whose size is not clear. We do not estimate them. Instead we find an identity which contains all of them (Step~3), and we show that it is impossible if they grow at most geometrically (Step~4).
+
+\medskip
+\emph{Step 1: a real integral.} For every $x\in\R$,
+\begin{equation}\label{eq:rep}
+f(x)=\frac1\pi\int_0^\infty e^{-x\tau-\kappa\tau\log\tau}\,\sin((1+\beta)\tau)\dd\tau .
+\end{equation}
+To prove this, we turn the half-line in~\eqref{eq:inversion} by the angle $\delta=\frac\pi2$. For $t=|t|e^{-i\psi}$ with $0\le\psi\le\frac\pi2$, the real part of $-itx-t-i\kappa t\log t$ is
+\[
+-|t|\big((x+\kappa\log|t|)\sin\psi+(1+\kappa\psi)\cos\psi\big).
+\]
+This is at most $-|t|$ as soon as $x+\kappa\log|t|\ge1$, because $\sin\psi+\cos\psi\ge1$. The other points of the sector satisfy $|t|<e^{(1-x)/\kappa}$. There the integrand is bounded, uniformly in $\psi$, because $t\log t\to0$ as $t\to0$. So Lemma~\ref{lem:rotation} applies, with $a=c=1$ and a constant $C$ which depends on $x$. On the new half-line $t=-i\tau$, $\tau>0$, we have $\log t=\log\tau-\frac{i\pi}2$ and $\frac{\kappa\pi}2=\beta$, so the exponent is $-x\tau-\kappa\tau\log\tau+i(1+\beta)\tau$. Finally $\Ree\big(-ie^{i(1+\beta)\tau}\big)=\sin((1+\beta)\tau)$.
+
+\medskip
+\emph{Step 2: the logarithms are removed.} Suppose that $f\in\cD$. Then the function $\tilde f(x)\defeq f(x+\kappa\log x)$, for large $x$, is in $\cD$. In~\eqref{eq:rep} we replace $x$ by $x+\kappa\log x$ and put $\tau=\xi/x$. The exponent becomes
+\[
+-\xi-\frac{\kappa\xi}x\log x-\frac{\kappa\xi}x(\log\xi-\log x)=-\xi-\frac{\kappa\xi}x\log\xi .
+\]
+The terms with $\log x$ have disappeared, and with $\eta\defeq1/x$
+\[
+x\tilde f(x)=\frac1\pi\int_0^\infty e^{-\xi}\,e^{-\kappa\eta\xi\log\xi}\,\sin((1+\beta)\eta\xi)\dd\xi
+=\frac1\pi\Imm\int_0^\infty e^{-\xi}\,e^{\eta\xi(i(1+\beta)-\kappa\log\xi)}\dd\xi .
+\]
+We expand the last exponential in powers of $\eta$. For $0\le\eta\le1$, its $N$-th derivative in $\eta$ is bounded by $e^{\kappa/e}\,\xi^N(1+\beta+\kappa|\log\xi|)^N$, because $-\xi\log\xi\le\frac1e$. This is integrable against $e^{-\xi}$, so Taylor's formula gives
+\begin{equation}\label{eq:cn}
+x\tilde f(x)\sim\sum_{n\ge0}c_n\,x^{-n},\qquad
+c_n\defeq\frac1{\pi\,n!}\Imm\int_0^\infty e^{-\xi}\,\xi^n\,\big(i(1+\beta)-\kappa\log\xi\big)^n\dd\xi .
+\end{equation}
+By Lemma~\ref{lem:DMM} there is a constant $C$ such that $|c_n|\le C^n$ for $n\ge1$. Moreover $c_0=0$.
+
+\needspace{8\baselineskip}
+\medskip
+\emph{Step 3: an identity between the coefficients.}
+\begin{lemma}\label{lem:id}
+As formal power series in $\tau$,
+\begin{equation}\label{eq:id}
+\sum_{n\ge0}\frac{(n+1)\,c_n\,\tau^n}{\Gamma(n+2-\kappa\tau)}=\frac{\sin((1+\beta)\tau)}\pi .
+\end{equation}
+\end{lemma}
+Here $1/\Gamma(n+2-\kappa\tau)$ is replaced by its Taylor series in $\tau$, so for each power of $\tau$ the sum contains only finitely many terms.
+
+\begin{proof}
+\emph{Reduction to powers.} Let $\Gamma^{(k)}$ be the $k$-th derivative of $\Gamma$, that is $\Gamma^{(k)}(a)=\int_0^\infty e^{-\xi}\xi^{a-1}(\log\xi)^k\dd\xi$. For a formal power series $L(\tau)=\sum_{j\ge0}\ell_j\tau^j$, let $c_n(L)$ be the coefficient of $\eta^n$ in $\int_0^\infty e^{-\xi}e^{-\kappa\eta\xi\log\xi}L(\eta\xi)\dd\xi$, that is
+\[
+c_n(L)\defeq\sum_{j=0}^n\ell_j\,\frac{(-\kappa)^{n-j}}{(n-j)!}\,\Gamma^{(n-j)}(n+1) .
+\]
+By~\eqref{eq:cn}, $c_n=c_n(L)$ for $L(\tau)=\frac1\pi\sin((1+\beta)\tau)$. We show that for every $L$
+\[
+\sum_{n\ge0}\frac{(n+1)\,c_n(L)\,\tau^n}{\Gamma(n+2-\kappa\tau)}=L(\tau) .
+\]
+Both sides are linear in $L$, so it is sufficient to take $L(\tau)=\tau^{m-1}$ with an integer $m\ge1$. Then $c_n(L)=0$ for $n<m-1$. With $n=m-1+k$ and $q\defeq-\kappa\tau$, the claim becomes
+\begin{equation}\label{eq:idm}
+\sum_{k\ge0}\frac{q^k}{k!}\,\Gamma^{(k)}(m+k)\,\frac{m+k}{\Gamma(m+k+1+q)}=1 ,
+\end{equation}
+as formal power series in $q$.
+
+\emph{An integral on the Hankel contour.} Since $\Gamma(a+1)=a\Gamma(a)$ with $a=m+k+q$,
+\[
+\frac{m+k}{\Gamma(m+k+1+q)}=\frac1{\Gamma(m+k+q)}-\frac q{\Gamma(m+k+1+q)} .
+\]
+By Hankel's formula~\eqref{eq:hankel}, the left side of~\eqref{eq:idm} is equal to
+\begin{equation}\label{eq:hankelsum}
+\frac1{2\pi i}\int_\cH e^\zeta\,\zeta^{-q}\,\Big(1-\frac q\zeta\Big)\sum_{k\ge0}\frac{q^k}{k!}\,\Gamma^{(k)}(m+k)\,\zeta^{-m-k}\dd\zeta .
+\end{equation}
+
+\emph{A new variable.} Let $\zeta_q\defeq\zeta-q\log\zeta$. Then $e^\zeta\zeta^{-q}=e^{\zeta_q}$, and $1-\frac q\zeta$ is the derivative of $\zeta_q$ with respect to $\zeta$. The sum in~\eqref{eq:hankelsum} is also a function of $\zeta_q$. Indeed, for $\zeta>0$, the change of variable $\xi=\zeta y$ gives
+\[
+\sum_{k\ge0}\frac{q^k}{k!}\,\Gamma^{(k)}(m+k)\,\zeta^{-m-k}
+=\int_0^\infty e^{-\zeta y+qy\log(\zeta y)}\,y^{m-1}\dd y
+=\int_0^\infty e^{-\zeta_qy+qy\log y}\,y^{m-1}\dd y .
+\]
+Expanding $e^{qy\log y}$, we obtain $\sum_{k\ge0}q^kK_k(\zeta_q)$, where by~\eqref{eq:gammaint}
+\begin{equation}\label{eq:K}
+K_k(z)\defeq\frac1{k!}\int_0^\infty e^{-zy}\,y^{m+k-1}(\log y)^k\dd y=\frac1{k!}\,\frac{\partial^k}{\partial a^k}\big[\Gamma(a)\,z^{-a}\big]_{a=m+k} .
+\end{equation}
+All these equalities hold for each power of $q$. For each power of $q$, both sides are analytic in $\zeta\in\C\setminus(-\infty,0]$, so they are equal there, and in particular on $\cH$. So~\eqref{eq:hankelsum} is equal to
+\begin{equation}\label{eq:hankelq}
+\sum_{k\ge0}q^k\,\frac1{2\pi i}\int_\cH e^{\zeta_q}\,K_k(\zeta_q)\,\frac{\partial\zeta_q}{\partial\zeta}\dd\zeta .
+\end{equation}
+
+\emph{The integral does not depend on $q$.} We would like to take $\zeta_q$ as the variable of integration. For formal series in $q$ this is justified as follows. For an analytic function $\Psi$,
+\[
+\frac\partial{\partial q}\Big[\Psi(\zeta_q)\,\frac{\partial\zeta_q}{\partial\zeta}\Big]=\frac\partial{\partial\zeta}\Big[\Psi(\zeta_q)\,\frac{\partial\zeta_q}{\partial q}\Big],
+\]
+because both sides are equal to $\Psi'(\zeta_q)\frac{\partial\zeta_q}{\partial q}\frac{\partial\zeta_q}{\partial\zeta}+\Psi(\zeta_q)\frac{\partial^2\zeta_q}{\partial q\,\partial\zeta}$. We take $\Psi(z)=e^zK_k(z)$. Then in each integral of~\eqref{eq:hankelq}, the coefficient of every positive power of $q$ is the integral on $\cH$ of the derivative, with respect to $\zeta$, of a function which tends to $0$ at both ends of $\cH$, because of the factor $e^\zeta$. So this coefficient is $0$, and $\zeta_q$ can be replaced by $\zeta$.
+
+\emph{End of the computation.} By~\eqref{eq:K} and Hankel's formula, the left side of~\eqref{eq:idm} is
+\[
+\sum_{k\ge0}\frac{q^k}{k!}\,\frac{\partial^k}{\partial a^k}\Big[\Gamma(a)\,\frac1{2\pi i}\int_\cH e^\zeta\,\zeta^{-a}\dd\zeta\Big]_{a=m+k}
+=\sum_{k\ge0}\frac{q^k}{k!}\,\frac{\partial^k}{\partial a^k}\big[1\big]_{a=m+k}=1 ,
+\]
+since only the term $k=0$ is not zero.
+\end{proof}
+
+\medskip
+\emph{Step 4: the contradiction.} By Stirling's formula, for $|\tau|\le\tau_0$ and large $n$ the modulus of $1/\Gamma(n+2-\kappa\tau)$ is at most $n^{\kappa\tau_0}/n!$. Since $|c_n|\le C^n$ for $n\ge1$, the left side of~\eqref{eq:id} converges uniformly on every compact subset of $\C$, and its sum is an entire function of $\tau$. By Lemma~\ref{lem:id}, this function has the same Taylor series at $0$ as $\frac1\pi\sin((1+\beta)\tau)$. So the two functions are equal for all $\tau\in\C$. We take the value at $-\tau$, with $\tau>0$. Since $\Gamma(a+n)=a(a+1)\cdots(a+n-1)\,\Gamma(a)\ge n!\,\Gamma(a)$ for $a\ge1$,
+\[
+\frac{|\sin((1+\beta)\tau)|}\pi\le\sum_{n\ge0}\frac{(n+1)(C\tau)^n}{\Gamma(n+2+\kappa\tau)}\le\frac1{\Gamma(2+\kappa\tau)}\sum_{n\ge0}\frac{(n+1)(C\tau)^n}{n!}=\frac{(1+C\tau)\,e^{C\tau}}{\Gamma(2+\kappa\tau)} .
+\]
+As $\tau\to\infty$, the right side tends to $0$, because $\Gamma(2+\kappa\tau)$ grows faster than every exponential. The left side does not tend to $0$. This contradiction proves Proposition~\ref{prop:one}. \qed
+
+\smallskip
+\begin{remark}
+The proof uses $\kappa>0$, that is $\beta\ne0$, in the final bound. For $\beta=0$ the denominators are $\Gamma(n+2)$, independent of $\tau$, and the Cauchy density is in $\cD$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Section~\ref{subsec:density} we may suppose that the distribution is $S_\alpha(\beta)$ with $0\le\beta\le1$. The Gaussian, Cauchy and L\'evy densities are in $\cD$. All the other cases are excluded by Propositions~\ref{prop:twosided}, \ref{prop:onesided} and~\ref{prop:one}.
+\end{proof}
+
+\section{Distribution functions and quantile functions}\label{sec:cdf}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cdf}]
+Let $G$ be the distribution function of a stable distribution. It is continuous, and strictly increasing on the interior of the support. The quantile function is its inverse there, so one of them is in $\cD$ if and only if the other is. If $G\in\cD$, then the density $G'$ is in $\cD$, since $\cD$ is stable under derivatives. So by Theorem~\ref{thm:A} only three cases remain.
+
+For the Cauchy distribution, $G(x)=\frac12+\frac1\pi\arctan x$ is in $\cD$.
+
+For the Gaussian distribution we must show that $\Phi\notin\cD$. This is due to van den Dries, Macintyre and Marker~\cite[Theorem~5.11]{DMM1997}, and it follows from Lemma~\ref{lem:DMM}. Indeed, with $u=x+\frac wx$,
+\[
+\sqrt{2\pi}\,x\,e^{x^2/2}\,(1-\Phi(x))=x\int_x^\infty e^{(x^2-u^2)/2}\dd u=\int_0^\infty e^{-w}\,e^{-w^2/(2x^2)}\dd w\sim\sum_{n\ge0}\frac{(-1)^n(2n)!}{2^n\,n!}\,x^{-2n} .
+\]
+The coefficients grow faster than any geometric sequence, so the function on the left is not in $\cD$, and $\Phi\notin\cD$.
+
+For the L\'evy distribution, $G(x)=2(1-\Phi(x^{-1/2}))$ for $x>0$, by Section~\ref{subsec:stable}. If $G$ were in $\cD$, then $\Phi$ would be in $\cD$ on $(0,\infty)$, which has just been excluded.
+\end{proof}
+
+\section{Linear Differential Equations for Stable Laws}\label{sec:dfinite}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dfinite}]
+We use the normalization~\eqref{eq:cf}. Affine changes of variable preserve the existence of a polynomial-coefficient equation, so this is sufficient.
+
+\emph{Fourier transformation.} Let $\mathcal F$ have the sign convention of~\eqref{eq:cf}. In tempered distributions it sends multiplication by $x$ to $-i\,\mathrm{d}/\mathrm{d}t$ and $\mathrm{d}/\mathrm{d}x$ to multiplication by $-it$. These substitutions give an isomorphism of the algebras of polynomial-coefficient differential operators, with inverse given by the inverse Fourier transform. In particular, a nonzero operator annihilating $f$ yields a nonzero operator annihilating $\varphi$ on each open half-axis.
+
+\emph{Necessity for $\alpha\ne1$.} On $t>0$ we have $\varphi(t)=\exp(-c t^\alpha)$ with $c=1-i\beta\tan(\pi\alpha/2)\ne0$. Suppose that $\varphi$ satisfies an equation of order $d$. Choose a small positive base point and a circle about $0$ avoiding the zeros of the leading coefficient. All germs obtained by continuation around this circle belong to the same $d$-dimensional solution space at the base point. After $k$ turns the germ is $\exp(-c e^{2\pi i k\alpha}t^\alpha)$. For irrational $\alpha$ the exponents are distinct. With $w=t^\alpha$ as local coordinate, any finite subfamily is linearly independent: the derivatives up to one less than the size of the subfamily give a Vandermonde determinant in the exponents. This is impossible in a finite-dimensional solution space.
+
+\emph{Necessity for $\alpha=1$.} On $t>0$ the characteristic function has the form $\exp(-t+b t\log t)$ with $b=-2i\beta/\pi$. After $k$ turns it is multiplied by $\exp(2\pi i k b t)$. If $\beta\ne0$, these multipliers again give arbitrarily many independent germs. Division by the initial germ preserves linear independence.
+
+\emph{Local equations.} When $\alpha\ge1$, an equation on an interval for $f$ extends to the whole line by its real-analyticity. When $\alpha<1$, consider the positive half-axis in the normalization~\eqref{eq:cf}. The tail series in Lemma~\ref{lem:exp}(a) converges and equals $f(x)=x^{-1}\sum_{n\ge1}a_n x^{-n\alpha}$ for $x>0$. If this half-axis is in the support, the angle $\omega=\pi\alpha/2+\theta$ in that lemma lies in $(0,\pi)$. Hence infinitely many $a_n$ are nonzero by the sine bound used in Proposition~\ref{prop:twosided}. Suppose that $\alpha$ is irrational and an equation holds on a positive interval. It extends to the positive half-axis by analyticity. Continue $f$ around a large circle enclosing the zeros of the leading coefficient. A linear dependence among finitely many continued germs would imply
+\[
+\sum_{n\ge1}a_n\,P(e^{-2\pi i n\alpha})\,z^n=0,\qquad z=x^{-\alpha},
+\]
+for a nonzero polynomial $P$. The points $e^{-2\pi i n\alpha}$ are all distinct, so the relation is impossible. The negative half-axis follows by reflection. For an equation for $G$ on an interval, the derivative argument below gives an equation for $f$ on that interval.
+
+\emph{Sufficiency.} Write $\alpha=a/b$ with positive integers $a,b$. If $\alpha\ne1$, the logarithmic derivative $\varphi'/\varphi$ lies in $\mathbb C(|t|^{1/b})$ on each half-axis, by~\eqref{eq:cf}. This also holds for $\alpha=1$, $\beta=0$. Both extensions are stable under differentiation. Thus each ratio $\varphi^{(j)}/\varphi$ belongs to the corresponding field, of degree at most $b$ over $\mathbb C(t)$. A linear dependence of more than $2b$ pairs of these ratios, in the direct sum of the two extensions over $\mathbb C(t)$, gives a single nonzero polynomial-coefficient operator annihilating $\varphi$ off $0$. Its application to $\varphi$ as a tempered distribution is supported at $\{0\}$, so it is a finite sum of derivatives of a Dirac mass. Multiplying the operator on the left by a sufficiently large power of $t$ annihilates this distribution. The inverse Fourier transform gives a nonzero polynomial-coefficient operator on the whole line for $f$. Because $f$ is smooth, the equation holds pointwise. Real and imaginary parts of the coefficients give a real operator.
+
+\emph{Distribution function.} If an operator annihilates $f$, composing it with differentiation on the right gives an operator annihilating the distribution function $G$. Conversely, if $G$ satisfies a linear equation of positive order $d$, all its derivatives are in the span of $G,\dots,G^{(d-1)}$ over $\mathbb R(x)$, away from the finite set of zeros of the leading coefficient. The derivatives of $G'=f$ are therefore linearly dependent over $\mathbb R(x)$. Clearing denominators and using smoothness yields an equation on $\R$. An order-zero equation can only hold for the zero function, so it does not arise for $G$.
+\end{proof}
+
+\section{How far can the class be extended?}\label{sec:larger}
+
+\subsection{An extension which changes nothing}
+
+Definition~\ref{def:closed} uses convergent power series with integer exponents. One can also allow real exponents. A \emph{generalized power series} is a formal sum $\sum_{r\in J}a_rx^r$, where $J\subset[0,\infty)$ is a set such that every nonempty subset of $J$ has a smallest element. It is \emph{convergent} if $\sum_{r\in J}|a_r|\rho^r<\infty$ for some $\rho>0$, and then it defines a function on $[0,\rho]$. The definition for several variables is similar. Let $\Rans$ be the structure generated by $\exp$ and by the functions defined by convergent generalized power series. It is o-minimal, and it contains $\Ran$; see van den Dries and Speissegger~\cite{DriesSpeissegger1998,DriesSpeissegger2000}.
+
+This class is strictly larger than $\cD$. For instance it contains the Riemann zeta function on $(2,\infty)$, since $\sum_{n\ge1}n^{-s}=\sum_{n\ge1}x^{\log n}$ with $x=e^{-s}$. This function $\zeta(s)$ is not in $\cD$. Indeed $(s-1)\zeta(s)$ is analytic near $[1,2]$, so $\zeta$ is in $\cD$ on $(1,2]$; if it were in $\cD$ on $(2,\infty)$, it would be in $\cD$ on $(1,\infty)$, which is excluded by~\cite[Corollary~5.14]{DMM1997}.
+
+\begin{proposition}\label{prop:larger}
+Theorems~\ref{thm:A} and~\ref{thm:B} and Corollaries~\ref{cor:cdf} and~\ref{cor:LN} remain true if $\cD$ is replaced by the class of the functions of one variable, on an interval, which are definable in $\Rans$.
+\end{proposition}
+
+The proofs of the previous sections use only two properties of $\cD$: the operations of Section~\ref{subsec:closed}, which are possible with the functions definable in any structure, and Lemma~\ref{lem:DMM}. So it is sufficient to prove this lemma for a function $F$ definable in $\Rans$. We deduce it from a theorem of Rolin, Servi and Speissegger~\cite{RSS2024}. We first recall the vocabulary.
+
+\emph{Germs.} Two functions defined for large $y$ have the same \emph{germ} at $\infty$ if they are equal for all large $y$. Let $\mathcal K\defeq\{\text{germs at }\infty\text{ of the functions definable in }\Rans\}$. Since this structure is o-minimal, such a function is zero, positive or negative for all large $y$. So $\mathcal K$ is an ordered field: every nonzero germ has an inverse, and a germ is positive if its values are positive for large $y$.
+
+\emph{Transseries.} A transseries in $Y$ is a formal sum $\sum_{\lambda<\lambda_0}e_\lambda\fm_\lambda$, where the coefficients $e_\lambda$ are real and not zero, and the $\fm_\lambda$ are \emph{monomials}, that is formal products of real powers of $Y$, of exponentials and of iterated logarithms, written in strictly decreasing order of size. An example is $Y^2+3Y^{-1}-Y^{-2}\log Y+e^{-Y}$. The indices $\lambda$ are ordinals, because infinitely many terms can come before a given one, as all the powers $Y^{-n}$ before $e^{-Y}$. A \emph{truncation} of a transseries is the sum of all its terms before a given index.
+
+\begin{proof}[Proof of Proposition~\ref{prop:larger}]
+Let $F$ be definable in $\Rans$, with $F(y)\sim\sum_{n\ge0}a_ny^{-n}$. If only finitely many $a_n$ are nonzero, there is nothing to prove. Otherwise let $n_0<n_1<\cdots$ be their indices, and let $F_k(y)\defeq\sum_{j<k}a_{n_j}y^{-n_j}$, so that $F(y)-F_k(y)$ is equivalent to $a_{n_k}y^{-n_k}$ as $y\to\infty$.
+
+By the main theorem of~\cite[Section~4]{RSS2024}, there is an injective map $\iota$ from $\mathcal K$ to the field of transseries, which respects sums, products and the order, such that $\iota(y)=Y$, and such that every truncation of an element of $\iota(\mathcal K)$ is in $\iota(\mathcal K)$. Let $\iota(F)=\sum_{\lambda<\lambda_0}e_\lambda\fm_\lambda$. Let $F_{(\lambda)}$ be the germ whose image is the truncation $\sum_{\lambda'<\lambda}e_{\lambda'}\fm_{\lambda'}$. Then $F-F_{(\lambda)}$ is equivalent to $e_\lambda\,\iota^{-1}(\fm_\lambda)$.
+
+We show by induction on the integer $k\ge0$ that $\fm_k=Y^{-n_k}$ and $e_k=a_{n_k}$. If this is true for all smaller integers, then $F_{(k)}=F_k\ne F$. So $\lambda_0>k$, and $e_k\,\iota^{-1}(\fm_k)$ is equivalent to $a_{n_k}y^{-n_k}$. Two monomials whose quotient has a finite and nonzero limit are equal, and this gives the claim.
+
+So the truncation of $\iota(F)$ at the first infinite ordinal is $\sum_{n\ge0}a_nY^{-n}$, and it is in $\iota(\mathcal K)$. By~\cite[Lemma~5.2(2)]{RSS2024}, a series in nonnegative powers of $Y^{-1}$ which is in $\iota(\mathcal K)$ is convergent. So $(a_n)$ grows at most geometrically.
+\end{proof}
+
+\subsection{Where one has to stop}
+
+There are larger o-minimal structures. Van den Dries and Speissegger~\cite{DriesSpeissegger2000} constructed one in which $\exp$, the restricted analytic functions and the function $\Gamma$ on $(0,\infty)$ are definable. In such a structure Lemma~\ref{lem:DMM} is false: by~\eqref{eq:loggamma}, the function $\log\Gamma(1+z)-(z+\frac12)\log z+z-\frac12\log(2\pi)$ is definable, and its asymptotic expansion $\St(z)$ diverges. Some functions of this structure are given by divergent series, with a precise method of summation.
+
+This explains the choice of the class. With the sine on $\R$, all the Borel functions become definable. With the function $\Gamma$, one accepts functions given by divergent series. The class $\cD$, and its extension in Proposition~\ref{prop:larger}, contain the functions which are built in finitely many steps from convergent series, the exponential and the logarithm. Among the stable densities, only those of the Gaussian, Cauchy and L\'evy distributions are of this kind.
+
+\section*{Declarations}
+
+\paragraph{Code and data availability.}
+No data were used, and the proofs do not depend on any computation. The program which computes the curves of Figure~\ref{fig:domain} is available from the author on request.
+
+\paragraph{Funding.}
+This work received no external funding.
+
+\paragraph{Use of AI tools.}
+Claude Opus~5.6 (Anthropic) assisted in preparing the manuscript. ChatGPT (OpenAI) assisted with the differential-finiteness classification and the revision.
+
+\begin{thebibliography}{99}
+
+\bibitem{AsmussenEtAl2016}
+S.~Asmussen, J.~L.~Jensen, and L.~Rojas-Nandayapa,
+\emph{On the {L}aplace transform of the lognormal distribution},
+Methodol. Comput. Appl. Probab. \textbf{18} (2016), 441--458.
+
+\bibitem{Bergstrom1952}
+H.~Bergstr\"om,
+\emph{On some expansions of stable distribution functions},
+Ark. Mat. \textbf{2} (1952), 375--378.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions},
+F.~W.~J.~Olver et al., eds.,
+\url{https://dlmf.nist.gov}.
+
+\bibitem{Dries1998}
+L.~van den Dries,
+\emph{Tame Topology and o-minimal Structures},
+London Math. Soc. Lecture Note Ser. 248, Cambridge University Press, Cambridge, 1998.
+
+\bibitem{DMM1994}
+L.~van den Dries, A.~Macintyre, and D.~Marker,
+\emph{The elementary theory of restricted analytic fields with exponentiation},
+Ann. of Math. (2) \textbf{140} (1994), 183--205.
+
+\bibitem{DMM1997}
+L.~van den Dries, A.~Macintyre, and D.~Marker,
+\emph{Logarithmic-exponential power series},
+J. London Math. Soc. (2) \textbf{56} (1997), 417--434.
+
+\bibitem{DriesSpeissegger1998}
+L.~van den Dries and P.~Speissegger,
+\emph{The real field with convergent generalized power series},
+Trans. Amer. Math. Soc. \textbf{350} (1998), 4377--4421.
+
+\bibitem{DriesSpeissegger2000}
+L.~van den Dries and P.~Speissegger,
+\emph{The field of reals with multisummable series and the exponential function},
+Proc. London Math. Soc. (3) \textbf{81} (2000), 513--565.
+
+\bibitem{IbragimovChernin1959}
+I.~A.~Ibragimov and K.~E.~Chernin,
+\emph{On the unimodality of geometric stable laws},
+Theory Probab. Appl. \textbf{4} (1959), 417--419.
+
+\bibitem{Kanter1975}
+M.~Kanter,
+\emph{Stable densities under change of scale and total variation inequalities},
+Ann. Probab. \textbf{3} (1975), 697--707.
+
+\bibitem{Kechris1995}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Grad. Texts in Math. 156, Springer, New York, 1995.
+
+\bibitem{Leipnik1991}
+R.~B.~Leipnik,
+\emph{On lognormal random variables: {I}. {T}he characteristic function},
+J. Austral. Math. Soc. Ser. B \textbf{32} (1991), 327--347.
+
+\bibitem{Miller2005}
+C.~Miller,
+\emph{Tameness in expansions of the real field},
+in: Logic Colloquium '01, Lect. Notes Log. 20, Assoc. Symbol. Logic, Urbana, 2005, 281--316.
+
+\bibitem{Nolan2020}
+J.~P.~Nolan,
+\emph{Univariate Stable Distributions: Models for Heavy Tailed Data},
+Springer, Cham, 2020.
+
+\bibitem{PensonGorska2010}
+K.~A.~Penson and K.~G\'orska,
+\emph{Exact and explicit probability densities for one-sided {L}\'evy stable distributions},
+Phys. Rev. Lett. \textbf{105} (2010), 210604.
+
+\bibitem{Portier2026}
+A.~Portier,
+\emph{Nonexistence of explicit formulas for the {B}lack--{S}choles implied volatility and for the median of the generalized inverse {G}aussian distribution},
+preprint, 2026.
+
+\bibitem{RochaEtAl2019}
+\'E.~C.~Rocha, M.~G.~E.~da~Luz, E.~P.~Raposo, and G.~M.~Viswanathan,
+\emph{Why {L}\'evy $\alpha$-stable distributions lack general closed-form expressions for arbitrary $\alpha$},
+Phys. Rev. E \textbf{100} (2019), 010103(R).
+
+\bibitem{RaposoEtAl2026}
+E.~P.~Raposo, M.~G.~E.~da~Luz, and G.~M.~Viswanathan,
+\emph{Revisiting the lack of general elementary closed-form expressions for {L}\'evy $\alpha$-stable distributions with arbitrary parameters: A {M}ellin transform approach},
+Phys. Lett. A \textbf{592} (2026), 132000.
+
+\bibitem{RSS2024}
+J.-P.~Rolin, T.~Servi, and P.~Speissegger,
+\emph{Transasymptotic expansions of o-minimal germs},
+preprint, 2024, \texttt{arXiv:2402.12073v2}.
+
+\bibitem{Soufflet2002}
+R.~Soufflet,
+\emph{Asymptotic expansions of logarithmic-exponential functions},
+Bull. Braz. Math. Soc. (N.S.) \textbf{33} (2002), 125--146.
+
+\bibitem{Zolotarev1964}
+V.~M.~Zolotarev,
+\emph{On the representation of stable laws by integrals},
+Trudy Mat. Inst. Steklov. \textbf{71} (1964), 46--50 (in Russian).
+
+\bibitem{Zolotarev1986}
+V.~M.~Zolotarev,
+\emph{One-dimensional Stable Distributions},
+Transl. Math. Monogr. 65, Amer. Math. Soc., Providence, 1986.
+
+\bibitem{Zolotarev1994}
+V.~M.~Zolotarev,
+\emph{On representation of densities of stable laws by special functions},
+Theory Probab. Appl. \textbf{39} (1994), 354--362.
+
+\end{thebibliography}
+
+\end{document}
