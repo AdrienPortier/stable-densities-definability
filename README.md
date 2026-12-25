@@ -15,7 +15,7 @@ The stable distributions are the nondegenerate limits in distribution of normali
   </picture>
 </p>
 
-An elementary formula for the density, however, is known in three cases only: Gaussian, Cauchy, and Lévy. The [manuscript](paper/stable-densities-definability.pdf) proves that no other stable density is definable in the o-minimal structure $\mathbb{R}_{\mathrm{an},\exp}$, classifies when stable densities and distribution functions satisfy a linear differential equation with polynomial coefficients (D-finiteness), shows that the other stable densities satisfy no algebraic differential equation at all, and gives an exact criterion for Laplace transforms and characteristic functions. This repository contains the [LaTeX source](paper/stable-densities-definability.tex) and the program behind Figure 1.
+An elementary formula for the density, however, is known in three cases only: Gaussian, Cauchy, and Lévy. The [manuscript](paper/stable-densities-definability.pdf) proves that no other stable density is definable in the o-minimal structure $\mathbb{R}_{\mathrm{an},\exp}$, classifies when stable densities and distribution functions satisfy a linear differential equation with polynomial coefficients (D-finiteness), shows that the other stable densities satisfy no algebraic differential equation at all, and gives an exact criterion for Laplace transforms and characteristic functions. This repository contains the [LaTeX source](paper/stable-densities-definability.tex) and the programs behind Figures 1 and 2.
 
 ## Results
 
@@ -30,9 +30,9 @@ A function has a *closed form* (Definition 1.3) if it is definable in $\mathbb{R
 | Laplace transform of <i>X</i> ≥ 0 (all moments finite) definable on ]0, <i>ε</i>[ | E[e<sup><i>r</i><i>X</i></sup>] < ∞ for some <i>r</i> > 0 (excludes lognormal and Weibull with shape < 1) | Theorem&nbsp;1.9, Corollary&nbsp;1.10 |
 | Laplace transform of the Weibull distribution with shape <i>τ</i> ∈ ]0, 1] solution of an algebraic differential equation | <i>τ</i> ∈ ℚ; never for the lognormal distribution | Corollary&nbsp;1.11 |
 
-The definability proofs combine asymptotic power-series expansions at $0$ or $\infty$ with a theorem of van den Dries, Macintyre, and Marker (1997): a function definable in $\mathbb{R}_{\mathrm{an},\exp}$ cannot have a divergent asymptotic power series. The D-finiteness classification uses Fourier transformation and analytic continuation around the origin. Theorem 1.8 rests on a theorem of Malgrange (1989) and Sibuya (1990): the growth order of a divergent formal solution of an algebraic differential equation is a rational number. In particular, the Landau distribution ($\alpha=1$, $\beta=1$), used in physics for the energy loss of particles, satisfies no algebraic differential equation.
+The definability proofs combine asymptotic power-series expansions at $0$ or $\infty$ with a theorem of van den Dries, Macintyre, and Marker (1997): a function definable in $\mathbb{R}_{\mathrm{an},\exp}$ cannot have a divergent asymptotic power series. The D-finiteness classification uses Fourier transformation and analytic continuation around the origin. That a rational index suffices for a linear differential equation was known (Uchaikin and Zolotarev, 1999; Hatzinikitas and Pachos, 2008); the converse, the case $\alpha=1$, and Theorem 1.8 are new. Theorem 1.8 rests on a theorem of Malgrange (1989) and Sibuya (1990): the growth order of a divergent formal solution of an algebraic differential equation is a rational number. In particular, the Landau distribution ($\alpha=1$, $\beta=1$), used in physics for the energy loss of particles, satisfies no algebraic differential equation.
 
-![Structure of the proofs (Figure 2 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
 
 ## Illustration
 
@@ -40,18 +40,24 @@ This figure complements the manuscript. It shows computed densities and is not u
 
 ![The shape of the stable densities](assets/stable-densities.png)
 
-> Figure 1 of the manuscript. Each small curve is the density of $S_\alpha(\beta)$, up to a translation, at the point $(\alpha,\beta)$ where it is drawn, on a common scale. Only the densities in orange have a closed form in $\mathbb{R}_{\mathrm{an},\exp}$ (Theorem 1.5).
+> Figure 1 of the manuscript. Each small curve is the density of $S_\alpha(\beta)$, up to a translation, at the point $(\alpha,\beta)$ where it is drawn, on a common scale. Only the framed densities have a closed form in $\mathbb{R}_{\mathrm{an},\exp}$ (Theorem 1.5).
 
-## Reproduce the figure
+![Growth of the coefficients of three expansions](assets/coefficient-growth.png)
+
+> Figure 2 of the manuscript. Growth of the coefficients in the expansions at infinity of three stable densities. For the Cauchy distribution the values stay bounded, and the series converges for large $x$. In the two other cases they tend to infinity, and the series diverges for every $x$. This divergence is what excludes a closed form.
+
+## Reproduce the figures
 
 | Script | What it does |
 | :--- | :--- |
 | [`make_figure.py`](verification/make_figure.py) | Computes the density curves of Figure 1 by Fourier inversion and prints their TikZ macros. |
+| [`make_figure_growth.py`](verification/make_figure_growth.py) | Computes the coefficients of Figure 2 with high precision. |
 
 ```sh
 cd verification
 python -m pip install -r requirements.txt
 python make_figure.py
+python make_figure_growth.py
 ```
 
 The proofs do not depend on any numerical computation.
