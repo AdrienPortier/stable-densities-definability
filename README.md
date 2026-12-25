@@ -15,7 +15,7 @@ The stable distributions are the nondegenerate limits in distribution of normali
   </picture>
 </p>
 
-An elementary formula for the density, however, is known in three cases only: Gaussian, Cauchy, and Lévy. The [manuscript](paper/stable-densities-definability.pdf) proves that no other stable density is definable in the o-minimal structure $\mathbb{R}_{\mathrm{an},\exp}$, classifies when stable densities and distribution functions satisfy a linear differential equation with polynomial coefficients (D-finiteness), and gives an exact criterion for Laplace transforms and characteristic functions. This repository contains the [LaTeX source](paper/stable-densities-definability.tex) and the program behind Figure 1.
+An elementary formula for the density, however, is known in three cases only: Gaussian, Cauchy, and Lévy. The [manuscript](paper/stable-densities-definability.pdf) proves that no other stable density is definable in the o-minimal structure $\mathbb{R}_{\mathrm{an},\exp}$, classifies when stable densities and distribution functions satisfy a linear differential equation with polynomial coefficients (D-finiteness), shows that the other stable densities satisfy no algebraic differential equation at all, and gives an exact criterion for Laplace transforms and characteristic functions. This repository contains the [LaTeX source](paper/stable-densities-definability.tex) and the program behind Figure 1.
 
 ## Results
 
@@ -26,9 +26,11 @@ A function has a *closed form* (Definition 1.3) if it is definable in $\mathbb{R
 | Stable density <i>f</i><sub><i>α</i>,<i>β</i></sub> definable in ℝ<sub>an,exp</sub> | Gaussian (<i>α</i> = 2), Cauchy (<i>α</i> = 1, <i>β</i> = 0), or Lévy (<i>α</i> = 1/2, <i>β</i> = ±1) | Theorem&nbsp;1.5 |
 | Distribution function and quantile function definable in ℝ<sub>an,exp</sub> | Cauchy (<i>α</i> = 1, <i>β</i> = 0) only | Corollary&nbsp;1.6 |
 | Stable density and distribution function D-finite on ℝ | <i>α</i> ∈ ℚ and (<i>α</i> ≠ 1 or <i>β</i> = 0) | Theorem&nbsp;1.7 |
-| Laplace transform of <i>X</i> ≥ 0 (all moments finite) definable on ]0, <i>ε</i>[ | E[e<sup><i>r</i><i>X</i></sup>] < ∞ for some <i>r</i> > 0 (excludes lognormal and Weibull <i>α</i> < 1) | Theorem&nbsp;1.8, Corollary&nbsp;1.9 |
+| Stable density, distribution function, or quantile function solution of an algebraic differential equation, linear or not, on some interval where the density is positive | the same: <i>α</i> ∈ ℚ and (<i>α</i> ≠ 1 or <i>β</i> = 0) | Theorem&nbsp;1.8 |
+| Laplace transform of <i>X</i> ≥ 0 (all moments finite) definable on ]0, <i>ε</i>[ | E[e<sup><i>r</i><i>X</i></sup>] < ∞ for some <i>r</i> > 0 (excludes lognormal and Weibull with shape < 1) | Theorem&nbsp;1.9, Corollary&nbsp;1.10 |
+| Laplace transform of the Weibull distribution with shape <i>τ</i> ∈ ]0, 1] solution of an algebraic differential equation | <i>τ</i> ∈ ℚ; never for the lognormal distribution | Corollary&nbsp;1.11 |
 
-The definability proofs combine asymptotic power-series expansions at $0$ or $\infty$ with a theorem of van den Dries, Macintyre, and Marker (1997): a function definable in $\mathbb{R}_{\mathrm{an},\exp}$ cannot have a divergent asymptotic power series. The D-finiteness classification uses Fourier transformation and analytic continuation around the origin.
+The definability proofs combine asymptotic power-series expansions at $0$ or $\infty$ with a theorem of van den Dries, Macintyre, and Marker (1997): a function definable in $\mathbb{R}_{\mathrm{an},\exp}$ cannot have a divergent asymptotic power series. The D-finiteness classification uses Fourier transformation and analytic continuation around the origin. Theorem 1.8 rests on a theorem of Malgrange (1989) and Sibuya (1990): the growth order of a divergent formal solution of an algebraic differential equation is a rational number. In particular, the Landau distribution ($\alpha=1$, $\beta=1$), used in physics for the energy loss of particles, satisfies no algebraic differential equation.
 
 ![Structure of the proofs (Figure 2 of the manuscript)](assets/proof-structure.png)
 
