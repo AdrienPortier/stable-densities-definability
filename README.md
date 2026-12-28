@@ -3,6 +3,7 @@
 **Adrien Portier**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/stable-densities-definability.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09826-4b2e83.svg)](https://hexagonmath.org/2612.09826v1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 The stable distributions are the nondegenerate limits in distribution of normalized sums of independent and identically distributed random variables. Their characteristic functions are explicit: with index $`\alpha\in\,]0,2]`$ and skewness $`\beta\in[-1,1]`$,
@@ -83,6 +84,7 @@ latexmk -pdf stable-densities-definability.tex
   title  = {Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and L\'evy Cases},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint}
+  note   = {Preprint, Hexagon 2612.09826},
+  url    = {https://hexagonmath.org/2612.09826v1}
 }
 ```
