@@ -40,7 +40,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\cD}{\mathcal{D}}
-\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cH}{{\mathcal{C}_{\mathrm H}}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\St}{\mathcal{J}}
 \newcommand{\fm}{\mathfrak{m}}
@@ -95,7 +95,7 @@ X_1+\dots+X_n\quad\text{has the same distribution as}\quad \sigma_nX+\mu_n .
 
 Necessarily $\sigma_n=n^{1/\alpha}$ for a unique parameter $\alpha\in\ocinterval{0}{2}$, called the \emph{index} of stability. When $\alpha=2$, this recovers the classical $\sqrt n$ scaling of the Gaussian distributions; when $\alpha=1$, the sample mean $\frac1n(X_1+\dots+X_n)$ has the same distribution as $X$ up to translation. We refer to Nolan~\cite{Nolan2020} for the standard properties recalled in this subsection.
 
-\emph{Role in limit theorems.} Stable distributions arise as the universal limits of normalized sums of independent, identically distributed random variables $X_1,X_2,\dots$. When $\EE[X_1^2]<\infty$, the classical central limit theorem yields a Gaussian limit for $(X_1+\dots+X_n-n\EE[X_1])/\sqrt n$. In the infinite-variance regime, the generalized central limit theorem shows that \emph{the nondegenerate limits in distribution of $(X_1+\dots+X_n-\mu_n)/\sigma_n$, for constants $\sigma_n>0$ and $\mu_n\in\R$, are the stable distributions.} For instance, if for some $\alpha\in\oointerval{0}{2}$ the tails satisfy
+\emph{Role in limit theorems.} Stable distributions arise as the limits in distribution of normalized sums of independent, identically distributed random variables $X_1,X_2,\dots$. When $\EE[X_1^2]<\infty$, the classical central limit theorem yields a Gaussian limit for $(X_1+\dots+X_n-n\EE[X_1])/\sqrt n$. In the infinite-variance regime, the generalized central limit theorem shows that \emph{the nondegenerate limits in distribution of $(X_1+\dots+X_n-\mu_n)/\sigma_n$, for constants $\sigma_n>0$ and $\mu_n\in\R$, are the stable distributions.} For instance, if for some $\alpha\in\oointerval{0}{2}$ the tails satisfy
 \begin{equation}\label{eq:tails}
 x^\alpha\,\PP(X_1>x)\to c_+,\qquad x^\alpha\,\PP(X_1<-x)\to c_-\qquad(x\to\infty),\qquad c_++c_->0 ,
 \end{equation}
@@ -131,7 +131,7 @@ The two questions are of the same nature. In both settings, the Fourier or Lapla
 
 Proving that no closed form exists does not mean that these functions are inaccessible or difficult to evaluate numerically; all of them can be computed to arbitrary precision. Rather, it asserts that no exact expression can be constructed in finitely many steps from the permitted primitives.
 
-\subsection{What is a closed form?}\label{subsec:closed}
+\subsection{Definition of closed forms}\label{subsec:closed}
 
 Making nonexistence precise requires specifying the permitted primitives. We allow arithmetic operations, $\exp$, $\log$, and the restriction to a compact cube of every function that is real-analytic in a neighborhood of that cube.
 
@@ -149,13 +149,13 @@ Let $I\subset\R$ be an interval, bounded or not. A function $F:I\to\R$ \emph{has
 We denote by $\cD\defeq\{F:F\text{ has a closed form}\}$ the class of all such functions.
 \end{definition}
 
-A few examples illustrate the breadth of $\cD$.
+The class $\cD$ contains the following functions.
 \begin{itemize}
 \item Real powers $x^a=\exp(a\log x)$ on $\oointerval{0}{\infty}$, for every $a\in\R$.
 \item The restriction to any compact interval of any function analytic in a neighborhood of that interval, since rescaling turns it into a restricted analytic function. This includes $\sin x$ on $[0,10^6]$ as well as Bessel and hypergeometric functions on compact intervals where they are analytic.
 \item The function $\arctan$ on all of $\R$: on $[-1,1]$ it is a restricted analytic function, for $x>1$ it equals $\frac\pi2-\arctan(1/x)$ with $1/x\in[-1,1]$, and the case $x<-1$ is analogous.
 \end{itemize}
-In particular, the three explicit densities of Section~\ref{subsec:stable} belong to $\cD$. The next theorem identifies $\cD$ with a class of definable functions. A function is definable in a structure if a finite formula with quantifiers, built from the functions of the structure, describes its graph. Section~\ref{subsec:omin} gives the precise terminology.
+In particular, the three explicit densities of Section~\ref{subsec:stable} belong to $\cD$. The next theorem identifies $\cD$ with a class of definable functions. A function is definable in a structure if a finite formula with quantifiers, built from the functions of the structure, describes its graph. A structure is \emph{o-minimal} if every subset of $\R$ definable in it is a finite union of points and intervals. For instance, the zero set of $\sin$ on $\R$ is $\pi\Z$, which is not such a union, so $\sin$ on $\R$ is not definable in any o-minimal structure. Section~\ref{subsec:omin} gives the precise definitions.
 
 \begin{theorem}[van den Dries, Macintyre, and Marker {\cite[Corollaries~4.7 and~5.13]{DMM1994}}]\label{thm:DMM94}
 The class $\cD$ coincides with the class of functions of one variable, on an interval, that are definable in the structure $\Ran$ generated by $\exp$ and all restricted analytic functions. Moreover, $\Ran$ is o-minimal.
@@ -296,7 +296,7 @@ Let $f$, $G$ and $G^{-1}$ be the density, the distribution function and the quan
 \end{theorem}
 \end{mainresult}
 
-Consequently, for an irrational index, and for the skew distributions of index one, among which the Landau distribution ($\alpha=1$, $\beta=1$) of the energy loss of fast particles~\cite{Landau1944}, no formula built from the functions listed above and finitely many antiderivatives represents the density, the distribution function or the quantile function, even on a small interval. Passing from linear to nonlinear equations creates no new case. Table~\ref{tab:summary} summarizes the three theorems.
+Consequently, for an irrational index, and for the skew distributions of index one, among which the Landau distribution ($\alpha=1$, $\beta=1$) of the energy loss of fast particles~\cite{Landau1944}, no formula built from the functions listed above and finitely many antiderivatives represents the density, the distribution function or the quantile function, even on a small interval. Passing from linear to nonlinear equations creates no new case. Table~\ref{tab:summary} summarizes the classification.
 
 \begin{table}[!htb]
 \centering\small
@@ -332,7 +332,7 @@ Let $X$ be a random variable whose moments $\EE[|X|^n]$, $n\ge1$, are all finite
 \end{theorem}
 \end{mainresult}
 
-The mechanism behind Theorem~\ref{thm:B} is direct: the moments of $X$ are, up to sign, the Taylor coefficients of the Laplace transform at the origin. Whenever they grow too rapidly, the formal Taylor series at $0$ diverges for every $s\neq0$, which Lemma~\ref{lem:DMM} rules out for functions in $\cD$. The hypothesis that all moments are finite cannot be dropped: the L\'evy distribution has no finite moment of order $n\ge1$, yet its Laplace transform $s\mapsto e^{-\sqrt{2s}}$ belongs to $\cD$.
+The moments of $X$ are, up to sign, the Taylor coefficients of the Laplace transform at the origin. Whenever they grow too rapidly, the formal Taylor series at $0$ diverges for every $s\neq0$, which Lemma~\ref{lem:DMM} rules out for functions in $\cD$. The hypothesis that all moments are finite cannot be dropped: the L\'evy distribution has no finite moment of order $n\ge1$, yet its Laplace transform $s\mapsto e^{-\sqrt{2s}}$ belongs to $\cD$.
 
 \begin{corollary}\label{cor:LN}
 Let $X$ be nondegenerate lognormal, or have a Weibull distribution with shape parameter less than $1$. Let $Y\ge0$ be a random variable on the same probability space whose moments are all finite. Then the Laplace transform of $X+Y$ and the real part of its characteristic function have no closed form on any interval $\oointerval{0}{\varepsilon}$.
@@ -369,7 +369,7 @@ All the proofs use an expansion of the function at $0$ or at infinity, and the g
 \item \emph{Proof by contradiction} (Sections~\ref{sec:onesided} and~\ref{sec:one}). The coefficients are not explicit enough. We assume that they grow at most geometrically and derive an exact identity that cannot hold.
 \end{enumerate}
 Figure~\ref{fig:growth} shows the growth of the coefficients in three cases, and Figure~\ref{fig:scheme} shows the structure of the proofs.
-The lognormal Laplace transform (Section~\ref{sec:laplace}) serves as the simplest illustration of this mechanism and can be read immediately after Section~\ref{subsec:asymptotic}.
+The lognormal Laplace transform (Section~\ref{sec:laplace}) is the simplest case. Its proof uses only Section~\ref{subsec:asymptotic}.
 
 \begin{figure}[!htb]
 \centering
@@ -488,7 +488,7 @@ The lognormal Laplace transform (Section~\ref{sec:laplace}) serves as the simple
 \label{fig:scheme}
 \end{figure}
 
-The paper is written to be self-contained for probabilists and analysts without specialized background in model theory or asymptotic analysis. Section~\ref{sec:tools} gathers the necessary tools on o-minimal structures, asymptotic series, contour integration, the Gamma function, Borel transforms, and basic properties of stable densities. Section~\ref{sec:laplace} proves Theorem~\ref{thm:B} and Corollary~\ref{cor:LN}. Sections~\ref{sec:twosided}, \ref{sec:onesided}, and~\ref{sec:one} establish Theorem~\ref{thm:A} in the two-sided ($\alpha\ne1$), one-sided ($\alpha<1$, $\beta=1$), and index-one ($\alpha=1$, $\beta>0$) regimes, respectively. Section~\ref{sec:cdf} deduces Corollary~\ref{cor:cdf} for distribution and quantile functions. Section~\ref{sec:dfinite} turns to differential finiteness and proves Theorem~\ref{thm:dfinite}. Section~\ref{sec:ade} treats algebraic differential equations and proves Theorem~\ref{thm:ade} and Corollary~\ref{cor:weibull}. Finally, Section~\ref{sec:larger} extends the definability obstructions to the larger o-minimal structure $\Rans$ and explains why adjoining the Gamma function crosses the boundary of the method. Throughout, $\defeq$ denotes equality by definition. Table~\ref{tab:notation} collects the symbols used across several sections; other notation is local to the section or proof in which it is introduced.
+Section~\ref{sec:tools} gathers the necessary tools on o-minimal structures, asymptotic series, contour integration, the Gamma function, Borel transforms, and basic properties of stable densities. Section~\ref{sec:laplace} proves Theorem~\ref{thm:B} and Corollary~\ref{cor:LN}. Sections~\ref{sec:twosided}, \ref{sec:onesided}, and~\ref{sec:one} establish Theorem~\ref{thm:A} in the two-sided ($\alpha\ne1$), one-sided ($\alpha<1$, $\beta=1$), and index-one ($\alpha=1$, $\beta>0$) regimes, respectively. Section~\ref{sec:cdf} deduces Corollary~\ref{cor:cdf} for distribution and quantile functions. Section~\ref{sec:dfinite} turns to differential finiteness and proves Theorem~\ref{thm:dfinite}. Section~\ref{sec:ade} treats algebraic differential equations and proves Theorem~\ref{thm:ade} and Corollary~\ref{cor:weibull}. Finally, Section~\ref{sec:larger} extends the definability obstructions to the larger o-minimal structure $\Rans$ and shows that the method does not apply to a structure that contains the Gamma function. Throughout, $\defeq$ denotes equality by definition. Table~\ref{tab:notation} collects the symbols used across several sections; other notation is local to the section or proof in which it is introduced.
 
 \begin{table}[!htb]
 \centering
@@ -721,13 +721,13 @@ Accordingly, the obstruction to membership in $\cD$ must be detected near $\inft
 
 \section{Laplace transforms}\label{sec:laplace}
 
-\subsection{A prototype: the lognormal Laplace transform}
+\subsection{The lognormal Laplace transform}
 
 Let $X\defeq e^Z$, where $Z$ is a standard Gaussian random variable. Then $X$ is lognormal, with moments $\EE[X^n]=\EE[e^{nZ}]=e^{n^2/2}$. Expanding the exponential formally yields
 \begin{equation}\label{eq:LNseries}
 \EE[e^{-sX}]\sim\sum_{n\ge0}\frac{(-1)^n}{n!}\,e^{n^2/2}\,s^n\qquad(s\to0^+).
 \end{equation}
-As the proof below verifies, \eqref{eq:LNseries} is an asymptotic expansion. Because $e^{n^2/2}/n!$ grows faster than any geometric sequence, the series diverges for every $s\ne0$, and Lemma~\ref{lem:DMM} immediately implies that $s\mapsto\EE[e^{-sX}]$ is not in $\cD$. This captures the core argument for Theorem~\ref{thm:B}.
+As the proof below verifies, \eqref{eq:LNseries} is an asymptotic expansion. Because $e^{n^2/2}/n!$ grows faster than any geometric sequence, the series diverges for every $s\ne0$, and Lemma~\ref{lem:DMM} immediately implies that $s\mapsto\EE[e^{-sX}]$ is not in $\cD$. The proof of Theorem~\ref{thm:B} follows the same argument.
 
 \subsection{Proofs of Theorem~\ref{thm:B} and Corollary~\ref{cor:LN}}
 
@@ -760,7 +760,7 @@ The Gaussian, Cauchy, and L\'evy densities from Section~\ref{subsec:stable} all 
 \item $1<\alpha<2$, where expanding $\varphi$ in powers of $t^\alpha$ inside~\eqref{eq:inversion} yields an asymptotic expansion of $f$ at $\infty$;
 \item $0<\alpha<1$ and $0\le\beta<1$, where expanding $e^{-itx}$ in powers of $x$ yields an asymptotic expansion of $f$ at $0^+$.
 \end{itemize}
-These expansions go back to Bergstr\"om~\cite{Bergstrom1952} and Zolotarev~\cite{Zolotarev1986}; we include short proofs to keep the explicit coefficients and skewness dependence self-contained.
+These expansions go back to Bergstr\"om~\cite{Bergstrom1952} and Zolotarev~\cite{Zolotarev1986}. We include short proofs, which give the coefficients explicitly as functions of $\beta$.
 
 \begin{lemma}\label{lem:exp}
 Let $\theta$ and $\nu$ be as in~\eqref{eq:theta}, and set $\omega\defeq\frac{\pi\alpha}2+\theta$ and $\chi\defeq\frac\pi2-\frac\theta\alpha$.
@@ -925,7 +925,7 @@ When $\gamma=2$, the four terms in~\eqref{eq:Lambda} cancel identically, reflect
 
 \section{Stable densities of index one}\label{sec:one}
 
-The case $\alpha=1$ with $\beta\ne0$ is fundamentally different from every $\alpha\ne1$ regime. Whereas for $\beta=0$ the characteristic function reduces to $e^{-|t|}$ and yields the explicit Cauchy density $\frac1{\pi(1+x^2)}\in\cD$, nonzero skewness introduces the logarithmic phase factor $\exp(-i\kappa t\log|t|)$ in~\eqref{eq:cf}, where $\kappa\defeq2\beta/\pi$. This logarithmic term alters the tail asymptotics: instead of a pure power series in $x^{-\alpha}$ at $\infty$, the expansion of $f(x)$ contains mixed logarithmic terms $x^{-n}(\log x)^j$ because the phase $|t|\log|t|$ shifts the tail slowly by $\kappa\log x$. The logarithmic translation $x\mapsto x+\kappa\log x$ belongs to $\cD$, so if $f\in\cD$ then the shifted function $\tilde f(x)\defeq f(x+\kappa\log x)$ also belongs to $\cD$ for large $x$. As we show below, this shift removes all $\log x$ factors and restores a pure asymptotic power series $x\tilde f(x)\sim\sum_{n\ge0}c_n x^{-n}$ at $\infty$. Unlike the explicit coefficients of Section~\ref{sec:twosided}, the new coefficients $c_n$ are oscillatory integrals involving powers of $\log\xi$ whose growth is difficult to bound directly; instead, we obtain an exact identity that relates all the $c_n$ through Hankel's contour integral, and we prove that it is incompatible with geometric growth.
+The case $\alpha=1$ with $\beta\ne0$ requires a different argument. Whereas for $\beta=0$ the characteristic function reduces to $e^{-|t|}$ and yields the explicit Cauchy density $\frac1{\pi(1+x^2)}\in\cD$, nonzero skewness introduces the logarithmic phase factor $\exp(-i\kappa t\log|t|)$ in~\eqref{eq:cf}, where $\kappa\defeq2\beta/\pi$. This logarithmic term alters the tail asymptotics: instead of a pure power series in $x^{-\alpha}$ at $\infty$, the expansion of $f(x)$ contains mixed logarithmic terms $x^{-n}(\log x)^j$ because the phase $|t|\log|t|$ shifts the tail slowly by $\kappa\log x$. The logarithmic translation $x\mapsto x+\kappa\log x$ belongs to $\cD$, so if $f\in\cD$ then the shifted function $\tilde f(x)\defeq f(x+\kappa\log x)$ also belongs to $\cD$ for large $x$. As we show below, this shift removes all $\log x$ factors and restores a pure asymptotic power series $x\tilde f(x)\sim\sum_{n\ge0}c_n x^{-n}$ at $\infty$. Unlike the explicit coefficients of Section~\ref{sec:twosided}, the new coefficients $c_n$ are oscillatory integrals involving powers of $\log\xi$ whose growth is difficult to bound directly; instead, we obtain an exact identity that relates all the $c_n$ through Hankel's contour integral, and we prove that it is incompatible with geometric growth.
 
 \begin{proposition}\label{prop:one}
 If $\alpha=1$ and $0<\beta\le1$, then $f\notin\cD$.
@@ -1040,7 +1040,7 @@ Because $\kappa>0$, $\Gamma(2+\kappa\tau)$ grows faster than any exponential in 
 
 \smallskip
 \begin{remark}
-The assumption $\kappa>0$ (that is, $\beta\ne0$) enters decisively in the final estimate: when $\beta=0$, the denominators reduce to $\Gamma(n+2)$, independent of $\tau$, consistent with the Cauchy density belonging to $\cD$.
+The assumption $\kappa>0$ (that is, $\beta\ne0$) is used in the final estimate: when $\beta=0$, the denominators reduce to $\Gamma(n+2)$, independent of $\tau$, consistent with the Cauchy density belonging to $\cD$.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
@@ -1274,9 +1274,9 @@ Let $\mathcal L(s)\defeq\EE[e^{-sX}]$. This function is analytic on $\{\Ree s>0\
 (iii) In the Weibull case, $\EE[X^n]=\Gamma(1+\frac n\tau)$ after a change of scale, and the exact order of $\sum\EE[X^n]s^n/n!$ is $\frac1\tau-1$. If $\mathcal L$ is differentially algebraic, then $\tau$ is rational. Conversely, let $\tau=\frac pq$ with positive integers $p<q$. The substitution $x=u^q$ gives $\mathcal L(s)=p\,I_{p-1}(s)$ with $I_k(s)\defeq\int_0^\infty u^ke^{-su^q-u^p}\dd u$. We have $I_k'=-I_{k+q}$, and integration by parts gives $(k+1)I_k=qsI_{k+q}+pI_{k+p}$ for $k\ge0$. Hence every $I_k$ is a combination of $I_0,\dots,I_{q-1}$ with coefficients in $\R(s)$, and the space spanned by these functions over $\R(s)$ is closed under differentiation. The functions $\mathcal L,\mathcal L',\dots,\mathcal L^{(q)}$ are therefore linearly dependent over $\R(s)$.
 \end{proof}
 
-\section{How far can the class be extended?}\label{sec:larger}
+\section{Larger classes of functions}\label{sec:larger}
 
-\subsection{An extension that changes nothing}
+\subsection{Convergent generalized power series}
 
 Definition~\ref{def:closed} is built on convergent power series with integer exponents, but one can equally permit real exponents. A \emph{generalized power series} is a formal sum $\sum_{r\in J}a_rx^r$, where $J\subset\cointerval{0}{\infty}$ is a well-ordered set (every nonempty subset of $J$ has a least element). It is \emph{convergent} if $\sum_{r\in J}|a_r|\rho^r<\infty$ for some $\rho>0$, in which case it defines a function on $[0,\rho]$; the multivariable notion is analogous. Let $\Rans$ denote the structure generated by $\exp$ and all functions given by convergent generalized power series. By van den Dries and Speissegger~\cite{DriesSpeissegger1998,DriesSpeissegger2000}, $\Rans$ is o-minimal and contains $\Ran$.
 
@@ -1302,7 +1302,7 @@ We prove by induction on $k\ge0$ that $\fm_k=Y^{-n_k}$ and $e_k=a_{n_k}$. Assumi
 Consequently, the truncation of $\iota(F)$ at the first infinite ordinal is $\sum_{n\ge0}a_nY^{-n}$, which belongs to $\iota(\mathcal K)$. By~\cite[Lemma~5.2(2)]{RSS2024}, every series in nonnegative powers of $Y^{-1}$ belonging to $\iota(\mathcal K)$ is convergent, so $(a_n)$ grows at most geometrically.
 \end{proof}
 
-\subsection{Where one has to stop}
+\subsection{Structures containing the Gamma function}
 
 Still larger o-minimal structures exist. Van den Dries and Speissegger~\cite{DriesSpeissegger2000} constructed an o-minimal structure in which $\exp$, all restricted analytic functions, and the Gamma function $\Gamma$ on $\oointerval{0}{\infty}$ are definable. In such a structure Lemma~\ref{lem:DMM} fails: by~\eqref{eq:loggamma}, the definable function $\log\Gamma(1+z)-(z+\frac12)\log z+z-\frac12\log(2\pi)$ admits the divergent asymptotic expansion $\St(z)$, reflecting the fact that this structure incorporates multisummable divergent series.
 
