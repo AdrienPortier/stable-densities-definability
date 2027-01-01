@@ -1,10 +1,12 @@
 # Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and Lévy Cases
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/stable-densities-definability.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09826-4b2e83.svg)](https://hexagonmath.org/2612.09826v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09826v1-0d7a72.svg)](https://hexagonmath.org/2612.09826v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The stable distributions are the nondegenerate limits in distribution of normalized sums of independent and identically distributed random variables. Their characteristic functions are explicit: with index $`\alpha\in\,]0,2]`$ and skewness $`\beta\in[-1,1]`$,
 
@@ -51,7 +53,7 @@ These figures show computed values and are not used in the proofs.
 
 > Figure 2 of the manuscript. Growth of the coefficients in the expansions at infinity of three stable densities. For the Cauchy distribution the values stay bounded, and the series converges for large $`x`$. In the two other cases they tend to infinity, and the series diverges for every $`x`$. This divergence is what excludes a closed form.
 
-## Reproduce the figures
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -70,21 +72,29 @@ python function_classes.py
 
 The proofs do not depend on any numerical computation.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf stable-densities-definability.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood some parts of the paper, but not all of them. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
 @misc{portier2026stable,
-  title  = {Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and L\'evy Cases},
+  title  = {Nonexistence of Closed-Form Densities for Stable Distributions beyond the {G}aussian, {C}auchy, and {L}{\'e}vy Cases},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint, Hexagon 2612.09826},
+  note   = {Preprint, Hexagon 2612.09826v1},
   url    = {https://hexagonmath.org/2612.09826v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).

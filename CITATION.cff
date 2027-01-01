@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and Lévy Cases"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2026-12-28"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/stable-densities-definability"
+url: "https://hexagonmath.org/2612.09826v1"
+identifiers:
+  - type: url
+    value: "https://hexagonmath.org/2612.09826v1"
+    description: "Hexagon preprint 2612.09826v1"
+keywords:
+  - stable distributions
+  - heavy tails
+  - o minimality
+  - differential algebra
+preferred-citation:
+  type: generic
+  title: "Nonexistence of Closed-Form Densities for Stable Distributions beyond the Gaussian, Cauchy, and Lévy Cases"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2026
+  month: 12
+  url: "https://hexagonmath.org/2612.09826v1"
+  notes: "Preprint, Hexagon 2612.09826v1"
