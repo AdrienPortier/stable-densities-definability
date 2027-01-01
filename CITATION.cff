@@ -11,7 +11,11 @@ date-released: "2026-12-28"
 license: Apache-2.0
 repository-code: "https://github.com/AdrienPortier/stable-densities-definability"
 url: "https://hexagonmath.org/2612.09826v1"
+doi: "10.5281/zenodo.25869308"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25869308"
+    description: "Zenodo record"
   - type: url
     value: "https://hexagonmath.org/2612.09826v1"
     description: "Hexagon preprint 2612.09826v1"
@@ -30,5 +34,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-5975-0419"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.25869308"
   url: "https://hexagonmath.org/2612.09826v1"
   notes: "Preprint, Hexagon 2612.09826v1"

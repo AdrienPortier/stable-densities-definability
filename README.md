@@ -4,6 +4,7 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/stable-densities-definability.pdf)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.09826v1-0d7a72.svg)](https://hexagonmath.org/2612.09826v1)
+[![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25869308.svg)](https://doi.org/10.5281/zenodo.25869308)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
 [![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -91,6 +92,7 @@ This paper was written with extensive help from Claude Opus (Anthropic), an AI t
   author = {Portier, Adrien},
   year   = {2026},
   note   = {Preprint, Hexagon 2612.09826v1},
+  doi    = {10.5281/zenodo.25869308},
   url    = {https://hexagonmath.org/2612.09826v1}
 }
 ```
